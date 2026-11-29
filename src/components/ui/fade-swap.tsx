@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -7,6 +7,8 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+
+import { Spacing } from '@/constants/theme';
 
 type FadeSwapProps = {
   /** 換成新的值（例如題號、文章 id）時，內容重新淡入 */
@@ -39,5 +41,13 @@ export function FadeSwap({ id, children, style }: FadeSwapProps) {
     transform: [{ translateY: (1 - progress.value) * 8 }],
   }));
 
-  return <Animated.View style={[style, animated]}>{children}</Animated.View>;
+  // 題目元件回傳的是 Fragment，原本靠外層的 gap 隔開題目卡和選項；
+  // 包進這一層後要自己補上同樣的間距，不然會黏在一起
+  return <Animated.View style={[styles.stack, style, animated]}>{children}</Animated.View>;
 }
+
+const styles = StyleSheet.create({
+  stack: {
+    gap: Spacing.three,
+  },
+});
