@@ -35,6 +35,8 @@ export const Colors = {
     successIcon: '#2E7D32',
     /** 卡片陰影的顏色（深藍，不用純黑） */
     shadow: 'rgba(20, 33, 61, 0.10)',
+    /** 貼著卡片底部的細影（和 shadow 疊成兩層，比較有紙張浮起來的感覺） */
+    shadowTight: 'rgba(20, 33, 61, 0.08)',
     /** 首頁招牌區塊：深藍西裝色底、米白字 */
     hero: '#14213D',
     onHero: '#F5EFE0',
@@ -63,6 +65,7 @@ export const Colors = {
     goldIcon: '#F2C94C',
     successIcon: '#86E29B',
     shadow: 'rgba(0, 0, 0, 0.35)',
+    shadowTight: 'rgba(0, 0, 0, 0.30)',
     hero: '#1A2A4A',
     onHero: '#F5EFE0',
     onHeroMuted: '#C5CEDF',
@@ -85,18 +88,23 @@ export const Fonts = Platform.select({
     rounded: 'ui-rounded',
     /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
+    /** 明朝體（日檢試題本用的字體）：iOS 內建冬青明朝 */
+    mincho: 'Hiragino Mincho ProN',
   },
   default: {
     sans: 'normal',
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
+    /** Android 的 serif 會自動用 Noto Serif CJK（思源宋體）顯示中日文 */
+    mincho: 'serif',
   },
   web: {
     sans: 'var(--font-display)',
     serif: 'var(--font-serif)',
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',
+    mincho: 'var(--font-mincho)',
   },
 });
 
@@ -117,6 +125,15 @@ export const Radius = {
   card: 18,
   sheet: 24,
 } as const;
+
+/**
+ * 卡片陰影：一層貼近的細影＋一層擴散的柔影。
+ * 1 = 一般卡片、2 = 主要卡片、3 = 招牌區塊
+ */
+export function elevation(theme: { shadow: string; shadowTight: string }, level: 1 | 2 | 3 = 1) {
+  const spread = { 1: '0 6px 16px', 2: '0 10px 24px', 3: '0 16px 36px' }[level];
+  return `0 1px 2px ${theme.shadowTight}, ${spread} ${theme.shadow}`;
+}
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80, web: 64 }) ?? 0;
 export const MaxContentWidth = 800;

@@ -6,6 +6,7 @@ import { ArticleQuestions } from './article-questions';
 import { ReadingParagraph } from './reading-paragraph';
 import { ReadingVocabList } from './reading-vocab-list';
 
+import { FadeSwap } from '@/components/ui/fade-swap';
 import { ThemedText } from '@/components/themed-text';
 import { JapaneseText } from '@/components/ui/japanese-text';
 import { SecondaryButton } from '@/components/ui/secondary-button';
@@ -30,7 +31,7 @@ export function ArticleView({ article, onBack }: ArticleViewProps) {
   const images = PARAGRAPH_IMAGES[article.id];
 
   return (
-    <View style={styles.container}>
+    <FadeSwap id={article.id} style={styles.container}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="返回文章列表"
@@ -91,7 +92,7 @@ export function ArticleView({ article, onBack }: ArticleViewProps) {
       />
 
       <SecondaryButton label="返回文章列表" onPress={onBack} />
-    </View>
+    </FadeSwap>
   );
 }
 

@@ -6,9 +6,10 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-import { Pressable, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from './themed-text';
 import { Icon, type IconName } from './ui/icon';
 
@@ -53,7 +54,10 @@ export function TabButton({
   const color = isFocused ? theme.accent : theme.textSecondary;
 
   return (
-    <Pressable {...props} style={({ pressed }) => [styles.tabButton, pressed && styles.pressed]}>
+    <PressableScale
+      scaleTo={0.92}
+      {...props}
+      style={({ pressed }) => [styles.tabButton, pressed && styles.pressed]}>
       {/* 目前的分頁：圖示底下有一塊淡色底，文字變成強調色 */}
       <View
         style={[
@@ -65,7 +69,7 @@ export function TabButton({
       <ThemedText type="smallBold" numberOfLines={1} style={[styles.tabLabel, { color }]}>
         {children}
       </ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 }
 

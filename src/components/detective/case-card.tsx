@@ -2,7 +2,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { elevation, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type CaseCardProps = PropsWithChildren<{
@@ -31,7 +31,7 @@ export function CaseCard({ label, title, action, children }: CaseCardProps) {
           {
             backgroundColor: theme.backgroundElement,
             borderColor: theme.border,
-            boxShadow: `0 2px 10px ${theme.shadow}`,
+            boxShadow: elevation(theme, 1),
           },
         ]}>
         <View style={[styles.spine, { backgroundColor: theme.accent }]} />

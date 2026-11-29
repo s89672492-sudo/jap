@@ -7,7 +7,7 @@ import { ThemedText } from '@/components/themed-text';
 import { PinInput } from '@/components/ui/pin-input';
 import { PrimaryButton } from '@/components/ui/primary-button';
 import { SecondaryButton } from '@/components/ui/secondary-button';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BottomTabInset, elevation, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { MOCK_EXAM_MODE_LABELS, relockReview, unlockReview } from '@/lib/mock-exam-session';
 import {
@@ -74,7 +74,7 @@ function UnlockedBar({ floating = false }: { floating?: boolean }) {
           {
             backgroundColor: theme.backgroundElement,
             borderColor: theme.gold,
-            boxShadow: `0 3px 10px ${theme.shadow}`,
+            boxShadow: elevation(theme, 2),
           },
         ]}>
         <ThemedText type="small" style={styles.flex}>

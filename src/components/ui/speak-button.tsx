@@ -1,6 +1,7 @@
 import { SymbolView } from 'expo-symbols';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { speakJapanese } from '@/lib/speech';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -16,7 +17,8 @@ export function SpeakButton({ text, size = 'small' }: SpeakButtonProps) {
   const dimension = size === 'large' ? 52 : 44;
 
   return (
-    <Pressable
+    <PressableScale
+      scaleTo={0.92}
       accessibilityRole="button"
       accessibilityLabel={`播放發音：${text}`}
       hitSlop={6}
@@ -37,7 +39,7 @@ export function SpeakButton({ text, size = 'small' }: SpeakButtonProps) {
         size={size === 'large' ? 24 : 20}
         tintColor={theme.onPrimary}
       />
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -49,6 +51,5 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.75,
-    transform: [{ scale: 0.94 }],
   },
 });

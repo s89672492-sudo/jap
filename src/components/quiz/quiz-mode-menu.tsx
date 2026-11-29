@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { Icon, IconBadge, type IconName, type IconTone } from '@/components/ui/icon';
-import { Radius, Spacing } from '@/constants/theme';
+import { elevation, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type QuizMode =
@@ -61,13 +62,14 @@ export function QuizModeMenu({ onPick, inProgress }: QuizModeMenuProps) {
               {
                 backgroundColor: theme.backgroundElement,
                 borderColor: theme.border,
-                boxShadow: `0 2px 10px ${theme.shadow}`,
+                boxShadow: elevation(theme, 1),
               },
             ]}>
             {group.modes.map((value, index) => {
               const mode = QUIZ_MODES.find((m) => m.value === value)!;
               return (
-                <Pressable
+                <PressableScale
+                  scaleTo={0.985}
                   key={mode.value}
                   accessibilityRole="button"
                   accessibilityLabel={`${mode.title}測驗：${mode.note}${inProgress.has(mode.value) ? '（做到一半）' : ''}`}
@@ -92,7 +94,7 @@ export function QuizModeMenu({ onPick, inProgress }: QuizModeMenuProps) {
                     </View>
                   )}
                   <Icon name="chevron" size={20} color={theme.textSecondary} />
-                </Pressable>
+                </PressableScale>
               );
             })}
           </View>

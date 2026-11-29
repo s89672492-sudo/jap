@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { Icon, IconBadge, type IconName } from '@/components/ui/icon';
 import { Radius, Spacing } from '@/constants/theme';
@@ -20,7 +21,8 @@ type TaskRowProps = {
 export function TaskRow({ icon, title, note, value, done = false, onPress }: TaskRowProps) {
   const theme = useTheme();
   return (
-    <Pressable
+    <PressableScale
+      scaleTo={0.985}
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={`${title}：${done ? '完成' : value}${note ? `，${note}` : ''}`}
       disabled={!onPress}
@@ -47,7 +49,7 @@ export function TaskRow({ icon, title, note, value, done = false, onPress }: Tas
         <ThemedText style={[styles.value, { color: theme.accentIcon }]}>{value}</ThemedText>
       )}
       {onPress ? <Icon name="chevron" size={18} color={theme.textSecondary} /> : null}
-    </Pressable>
+    </PressableScale>
   );
 }
 

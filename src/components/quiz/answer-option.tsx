@@ -1,5 +1,14 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { JapaneseText } from '@/components/ui/japanese-text';
 import { Spacing } from '@/constants/theme';
@@ -26,6 +35,32 @@ export function AnswerOption({
   japanese = false,
 }: AnswerOptionProps) {
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
+  const pop = useSharedValue(1);
+  const shake = useSharedValue(0);
+
+  // 答對的選項輕輕彈一下、答錯的左右晃一下（模擬考的「已選」不動，免得看起來像在公布答案）
+  useEffect(() => {
+    if (reduceMotion) return;
+    if (state === 'correct') {
+      pop.set(withSequence(withTiming(1.04, { duration: 120 }), withTiming(1, { duration: 160 })));
+    } else if (state === 'wrong') {
+      const t = { duration: 55 };
+      shake.set(
+        withSequence(
+          withTiming(-7, t),
+          withTiming(7, t),
+          withTiming(-5, t),
+          withTiming(4, t),
+          withTiming(0, t),
+        ),
+      );
+    }
+  }, [state, reduceMotion, pop, shake]);
+
+  const feedback = useAnimatedStyle(() => ({
+    transform: [{ translateX: shake.value }, { scale: pop.value }],
+  }));
 
   const filled = { correct: theme.success, wrong: theme.accent, selected: theme.primary } as const;
   const fill =
@@ -37,41 +72,44 @@ export function AnswerOption({
     state === 'correct' ? '○ ' : state === 'wrong' ? '× ' : state === 'selected' ? '● ' : '';
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled, selected: state === 'selected' }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.option,
-        { borderColor, backgroundColor },
-        state === 'dimmed' && styles.dimmed,
-        pressed && styles.pressed,
-      ]}>
-      {japanese ? (
-        <View style={styles.japanese}>
-          {mark ? (
-            <ThemedText style={[styles.label, { color: textColor }]}>{mark}</ThemedText>
-          ) : null}
-          {/* 包一層可縮小的容器，長選項才會換行而不是超出畫面 */}
-          <View style={styles.japaneseText}>
-            <JapaneseText
-              text={label}
-              fontSize={18}
-              fontWeight={600}
-              center
-              color={textColor}
-              style={[styles.label, { color: textColor }]}
-            />
+    <Animated.View style={feedback}>
+      <PressableScale
+        scaleTo={0.98}
+        accessibilityRole="button"
+        accessibilityState={{ disabled, selected: state === 'selected' }}
+        disabled={disabled}
+        onPress={onPress}
+        style={({ pressed }) => [
+          styles.option,
+          { borderColor, backgroundColor },
+          state === 'dimmed' && styles.dimmed,
+          pressed && styles.pressed,
+        ]}>
+        {japanese ? (
+          <View style={styles.japanese}>
+            {mark ? (
+              <ThemedText style={[styles.label, { color: textColor }]}>{mark}</ThemedText>
+            ) : null}
+            {/* 包一層可縮小的容器，長選項才會換行而不是超出畫面 */}
+            <View style={styles.japaneseText}>
+              <JapaneseText
+                text={label}
+                fontSize={18}
+                fontWeight={600}
+                center
+                color={textColor}
+                style={[styles.label, { color: textColor }]}
+              />
+            </View>
           </View>
-        </View>
-      ) : (
-        <ThemedText style={[styles.label, { color: textColor }]}>
-          {mark}
-          {label}
-        </ThemedText>
-      )}
-    </Pressable>
+        ) : (
+          <ThemedText style={[styles.label, { color: textColor }]}>
+            {mark}
+            {label}
+          </ThemedText>
+        )}
+      </PressableScale>
+    </Animated.View>
   );
 }
 

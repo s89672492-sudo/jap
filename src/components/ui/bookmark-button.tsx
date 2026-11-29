@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { toggleBookmark, useBookmarks } from '@/stores/bookmarks-store';
@@ -15,7 +16,8 @@ export function BookmarkButton({ id }: BookmarkButtonProps) {
   const saved = useBookmarks().has(id);
 
   return (
-    <Pressable
+    <PressableScale
+      scaleTo={0.88}
       accessibilityRole="button"
       accessibilityLabel={saved ? '取消收藏' : '加入收藏'}
       accessibilityState={{ selected: saved }}
@@ -26,7 +28,7 @@ export function BookmarkButton({ id }: BookmarkButtonProps) {
       <ThemedText style={[styles.star, { color: saved ? theme.gold : theme.textSecondary }]}>
         {saved ? '★' : '☆'}
       </ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 }
 

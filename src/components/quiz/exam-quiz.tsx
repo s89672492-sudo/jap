@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { FadeSwap } from '@/components/ui/fade-swap';
 import { ExamQuestionView } from './exam-question-view';
 import { MockExam } from './mock-exam';
 import { NextButton } from './next-button';
@@ -148,15 +149,17 @@ function ExamPractice({ level, onAnswered, onNext, focus }: ExamQuizProps) {
         total={quiz.total}
         score={quiz.score}
       />
-      <ExamQuestionView
-        item={quiz.current}
-        picked={quiz.picked}
-        getState={quiz.getState}
-        onPick={(option) => {
-          quiz.pick(option);
-          onAnswered?.();
-        }}
-      />
+      <FadeSwap id={quiz.index}>
+        <ExamQuestionView
+          item={quiz.current}
+          picked={quiz.picked}
+          getState={quiz.getState}
+          onPick={(option) => {
+            quiz.pick(option);
+            onAnswered?.();
+          }}
+        />
+      </FadeSwap>
       {quiz.picked !== null && (
         <NextButton
           isLast={quiz.index + 1 >= quiz.total}
