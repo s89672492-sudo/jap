@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { FadeSwap } from '@/components/ui/fade-swap';
 import { GrammarQuestionView } from './grammar-question-view';
 import { NextButton } from './next-button';
 import { QuizProgress } from './quiz-progress';
@@ -60,15 +61,17 @@ function GrammarQuizContent({
   return (
     <View style={styles.container}>
       <QuizProgress label="文法" index={quiz.index} total={quiz.total} score={quiz.score} />
-      <GrammarQuestionView
-        question={quiz.current}
-        picked={quiz.picked}
-        getState={quiz.getState}
-        onPick={(option) => {
-          quiz.pick(option);
-          onAnswered?.();
-        }}
-      />
+      <FadeSwap id={quiz.index}>
+        <GrammarQuestionView
+          question={quiz.current}
+          picked={quiz.picked}
+          getState={quiz.getState}
+          onPick={(option) => {
+            quiz.pick(option);
+            onAnswered?.();
+          }}
+        />
+      </FadeSwap>
       {quiz.picked !== null && (
         <NextButton
           isLast={quiz.index + 1 >= quiz.total}

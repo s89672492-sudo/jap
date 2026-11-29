@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { DetectiveEmblem } from '@/components/detective/detective-emblem';
 import { ThemedText } from '@/components/themed-text';
 import { Icon } from '@/components/ui/icon';
-import { elevation, Radius, Spacing } from '@/constants/theme';
+import { elevation, Fonts, Radius, Spacing } from '@/constants/theme';
 import type { LearningProgress } from '@/hooks/use-learning-progress';
 import { useTheme } from '@/hooks/use-theme';
 import { accuracy, percent } from '@/lib/progress';
@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
   },
   title: {
+    fontFamily: Fonts.mincho,
     fontSize: 28,
     lineHeight: 36,
     fontWeight: 700,

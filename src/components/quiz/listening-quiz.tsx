@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { FadeSwap } from '@/components/ui/fade-swap';
 import { ListeningQuestionView } from './listening-question-view';
 import { NextButton } from './next-button';
 import { QuizProgress } from './quiz-progress';
@@ -67,15 +68,17 @@ function ListeningQuizContent({
   return (
     <View style={styles.container}>
       <QuizProgress label="聽力" index={quiz.index} total={quiz.total} score={quiz.score} />
-      <ListeningQuestionView
-        question={quiz.current}
-        picked={quiz.picked}
-        getState={quiz.getState}
-        onPick={(option) => {
-          quiz.pick(option);
-          onAnswered?.();
-        }}
-      />
+      <FadeSwap id={quiz.index}>
+        <ListeningQuestionView
+          question={quiz.current}
+          picked={quiz.picked}
+          getState={quiz.getState}
+          onPick={(option) => {
+            quiz.pick(option);
+            onAnswered?.();
+          }}
+        />
+      </FadeSwap>
       {quiz.picked !== null && (
         <NextButton
           isLast={quiz.index + 1 >= quiz.total}

@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { FadeSwap } from '@/components/ui/fade-swap';
 import { ExamQuestionView } from './exam-question-view';
 import { NextButton } from './next-button';
 import { QuizProgress } from './quiz-progress';
@@ -139,21 +140,23 @@ function ReviewQuizContent({
         total={quiz.total}
         score={quiz.score}
       />
-      {current.kind === 'vocab' ? (
-        <VocabQuestionView
-          question={current.question}
-          picked={quiz.picked}
-          getState={quiz.getState}
-          onPick={onPick}
-        />
-      ) : (
-        <ExamQuestionView
-          item={current.item}
-          picked={quiz.picked}
-          getState={quiz.getState}
-          onPick={onPick}
-        />
-      )}
+      <FadeSwap id={quiz.index}>
+        {current.kind === 'vocab' ? (
+          <VocabQuestionView
+            question={current.question}
+            picked={quiz.picked}
+            getState={quiz.getState}
+            onPick={onPick}
+          />
+        ) : (
+          <ExamQuestionView
+            item={current.item}
+            picked={quiz.picked}
+            getState={quiz.getState}
+            onPick={onPick}
+          />
+        )}
+      </FadeSwap>
       {quiz.picked !== null && (
         <NextButton
           isLast={quiz.index + 1 >= quiz.total}

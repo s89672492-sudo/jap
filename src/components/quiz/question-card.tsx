@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { FitText } from '@/components/ui/fit-text';
 import { SpeakButton } from '@/components/ui/speak-button';
-import { elevation, Radius, Spacing } from '@/constants/theme';
+import { elevation, Fonts, Radius, Spacing } from '@/constants/theme';
 import type { VocabWord } from '@/data/vocab';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -49,6 +49,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   word: {
+    fontFamily: Fonts.mincho,
     fontSize: 44,
     lineHeight: 56,
     fontWeight: 700,

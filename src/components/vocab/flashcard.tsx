@@ -14,7 +14,7 @@ import { FrequencyTag } from '@/components/ui/frequency-tag';
 import { SpeakButton } from '@/components/ui/speak-button';
 import { ExampleSentence } from '@/components/vocab/example-sentence';
 import { RelatedWords } from '@/components/vocab/related-words';
-import { Spacing } from '@/constants/theme';
+import { Fonts, Spacing } from '@/constants/theme';
 import type { VocabWord } from '@/data/vocab';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -145,6 +145,7 @@ const styles = StyleSheet.create({
     height: 6,
   },
   word: {
+    fontFamily: Fonts.mincho,
     fontSize: 56,
     lineHeight: 72,
     fontWeight: 700,
@@ -156,6 +157,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   backWord: {
+    fontFamily: Fonts.mincho,
     fontSize: 40,
     lineHeight: 52,
     fontWeight: 700,

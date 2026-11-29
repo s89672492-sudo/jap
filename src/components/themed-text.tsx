@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
     lineHeight: 52,
   },
   subtitle: {
+    fontFamily: Fonts.mincho,
     fontSize: 32,
     lineHeight: 44,
     fontWeight: 600,

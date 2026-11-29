@@ -2,6 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
 
+import { FadeSwap } from '@/components/ui/fade-swap';
 import { ExamQuestionView } from './exam-question-view';
 import { QuestionNavigator } from './mock-exam/question-navigator';
 import { SubmitReview } from './mock-exam/submit-review';
@@ -539,31 +540,33 @@ function MockExamSession({ draft, onScrollTop, onFinished }: SessionProps) {
               </ThemedText>
             </Pressable>
           </View>
-          <ExamQuestionView
-            item={item}
-            picked={picked}
-            reveal={false}
-            listening={
-              // 正式模式：聽解只播一次，播完後有固定的作答時間，接著自動換下一題
-              draft.mode === 'official'
-                ? {
-                    allowReplay: false,
-                    played: (draft.played?.[item.question.id] ?? 0) > 0,
-                    onPlayed: () => {
-                      update((d, t) => markPlayed(d, item.question.id, t));
-                      setAnswerWindow({
-                        id: item.question.id,
-                        until: Date.now() + answerSeconds(item) * 1000,
-                      });
-                    },
-                  }
-                : undefined
-            }
-            getState={(option) => (option === picked ? 'selected' : 'idle')}
-            onPick={(option) => {
-              if (open) update((d, t) => answerQuestion(d, item.question.id, option, t));
-            }}
-          />
+          <FadeSwap id={item.question.id}>
+            <ExamQuestionView
+              item={item}
+              picked={picked}
+              reveal={false}
+              listening={
+                // 正式模式：聽解只播一次，播完後有固定的作答時間，接著自動換下一題
+                draft.mode === 'official'
+                  ? {
+                      allowReplay: false,
+                      played: (draft.played?.[item.question.id] ?? 0) > 0,
+                      onPlayed: () => {
+                        update((d, t) => markPlayed(d, item.question.id, t));
+                        setAnswerWindow({
+                          id: item.question.id,
+                          until: Date.now() + answerSeconds(item) * 1000,
+                        });
+                      },
+                    }
+                  : undefined
+              }
+              getState={(option) => (option === picked ? 'selected' : 'idle')}
+              onPick={(option) => {
+                if (open) update((d, t) => answerQuestion(d, item.question.id, option, t));
+              }}
+            />
+          </FadeSwap>
 
           {answerWindow?.id === item.question.id && (
             <ThemedText type="small" themeColor="textSecondary" accessibilityLiveRegion="polite">

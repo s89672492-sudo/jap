@@ -88,18 +88,23 @@ export const Fonts = Platform.select({
     rounded: 'ui-rounded',
     /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
+    /** 明朝體（日檢試題本用的字體）：iOS 內建冬青明朝 */
+    mincho: 'Hiragino Mincho ProN',
   },
   default: {
     sans: 'normal',
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
+    /** Android 的 serif 會自動用 Noto Serif CJK（思源宋體）顯示中日文 */
+    mincho: 'serif',
   },
   web: {
     sans: 'var(--font-display)',
     serif: 'var(--font-serif)',
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',
+    mincho: 'var(--font-mincho)',
   },
 });
 
