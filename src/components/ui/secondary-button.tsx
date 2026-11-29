@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -14,7 +15,7 @@ export function SecondaryButton({ label, onPress }: SecondaryButtonProps) {
   const theme = useTheme();
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       onPress={onPress}
       hitSlop={8}
@@ -24,7 +25,7 @@ export function SecondaryButton({ label, onPress }: SecondaryButtonProps) {
         pressed && styles.pressed,
       ]}>
       <ThemedText style={[styles.label, { color: theme.accent }]}>{label}</ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -45,6 +46,5 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.8,
-    transform: [{ scale: 0.98 }],
   },
 });

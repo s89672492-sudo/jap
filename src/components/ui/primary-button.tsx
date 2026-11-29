@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { elevation, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type PrimaryButtonProps = {
@@ -15,7 +16,7 @@ export function PrimaryButton({ label, onPress, disabled = false }: PrimaryButto
   const theme = useTheme();
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}
@@ -26,13 +27,13 @@ export function PrimaryButton({ label, onPress, disabled = false }: PrimaryButto
         {
           backgroundColor: theme.primary,
           borderColor: theme.gold,
-          boxShadow: `0 3px 8px ${theme.shadow}`,
+          boxShadow: elevation(theme, 1),
         },
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}>
       <ThemedText style={[styles.label, { color: theme.onPrimary }]}>{label}</ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -53,7 +54,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.8,
-    transform: [{ scale: 0.98 }],
   },
   disabled: {
     opacity: 0.5,

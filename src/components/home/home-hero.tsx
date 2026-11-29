@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { DetectiveEmblem } from '@/components/detective/detective-emblem';
 import { ThemedText } from '@/components/themed-text';
 import { Icon } from '@/components/ui/icon';
-import { Radius, Spacing } from '@/constants/theme';
+import { elevation, Radius, Spacing } from '@/constants/theme';
 import type { LearningProgress } from '@/hooks/use-learning-progress';
 import { useTheme } from '@/hooks/use-theme';
 import { accuracy, percent } from '@/lib/progress';
@@ -17,11 +17,7 @@ export function HomeHero({ progress }: { progress: LearningProgress | null }) {
   const today = progress ? (progress.log[progress.today] ?? { n: 0, c: 0, w: 0 }) : null;
 
   return (
-    <View
-      style={[
-        styles.panel,
-        { backgroundColor: theme.hero, boxShadow: `0 6px 18px ${theme.shadow}` },
-      ]}>
+    <View style={[styles.panel, { backgroundColor: theme.hero, boxShadow: elevation(theme, 3) }]}>
       <View style={styles.top}>
         <DetectiveEmblem size={72} />
         <View style={styles.titles}>

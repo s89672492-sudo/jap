@@ -5,7 +5,7 @@ import { ArticleCover } from './article-cover';
 import { ThemedText } from '@/components/themed-text';
 import { Icon } from '@/components/ui/icon';
 import { PrimaryButton } from '@/components/ui/primary-button';
-import { Radius, Spacing } from '@/constants/theme';
+import { elevation, Radius, Spacing } from '@/constants/theme';
 import type { DailyArticle } from '@/hooks/use-daily-article';
 import { useTheme } from '@/hooks/use-theme';
 import { useReadArticles } from '@/stores/reading-store';
@@ -28,7 +28,7 @@ export function DailyCard({ daily, onOpen }: DailyCardProps) {
         {
           backgroundColor: theme.backgroundElement,
           borderColor: theme.gold,
-          boxShadow: `0 2px 10px ${theme.shadow}`,
+          boxShadow: elevation(theme, 2),
         },
       ]}>
       <View style={styles.header}>

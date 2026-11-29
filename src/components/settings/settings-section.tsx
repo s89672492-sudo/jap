@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { elevation, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type SettingsSectionProps = PropsWithChildren<{
@@ -21,7 +21,7 @@ export function SettingsSection({ title, description, children }: SettingsSectio
         {
           backgroundColor: theme.backgroundElement,
           borderColor: theme.border,
-          boxShadow: `0 2px 10px ${theme.shadow}`,
+          boxShadow: elevation(theme, 1),
         },
       ]}>
       <View style={styles.heading}>

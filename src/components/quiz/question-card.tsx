@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { FitText } from '@/components/ui/fit-text';
 import { SpeakButton } from '@/components/ui/speak-button';
-import { Radius, Spacing } from '@/constants/theme';
+import { elevation, Radius, Spacing } from '@/constants/theme';
 import type { VocabWord } from '@/data/vocab';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -24,7 +24,7 @@ export function QuestionCard({ word, revealReading }: QuestionCardProps) {
         {
           backgroundColor: theme.backgroundElement,
           borderColor: theme.border,
-          boxShadow: `0 2px 10px ${theme.shadow}`,
+          boxShadow: elevation(theme, 2),
         },
       ]}>
       <ThemedText type="small" themeColor="textSecondary" style={styles.reading}>

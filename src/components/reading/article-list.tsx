@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ArticleCover } from './article-cover';
 
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { elevation, Spacing } from '@/constants/theme';
 import type { ReadingArticle } from '@/data/reading/types';
 import { useTheme } from '@/hooks/use-theme';
 import { useReadArticles } from '@/stores/reading-store';
@@ -23,14 +24,19 @@ export function ArticleList({ articles, onOpen }: ArticleListProps) {
       {articles.map((article) => {
         const done = read.has(article.id);
         return (
-          <Pressable
+          <PressableScale
+            scaleTo={0.985}
             key={article.id}
             accessibilityRole="button"
             accessibilityLabel={`${article.title}${done ? '，已讀' : ''}`}
             onPress={() => onOpen(article)}
             style={({ pressed }) => [
               styles.card,
-              { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+              {
+                backgroundColor: theme.backgroundElement,
+                borderColor: theme.border,
+                boxShadow: elevation(theme, 1),
+              },
               pressed && styles.pressed,
             ]}>
             <View style={styles.cover}>
@@ -46,11 +52,13 @@ export function ArticleList({ articles, onOpen }: ArticleListProps) {
               </ThemedText>
             </View>
             {done && (
-              <ThemedText style={[styles.check, { color: theme.success }]} accessibilityLabel="已讀">
+              <ThemedText
+                style={[styles.check, { color: theme.success }]}
+                accessibilityLabel="已讀">
                 ✓
               </ThemedText>
             )}
-          </Pressable>
+          </PressableScale>
         );
       })}
     </View>

@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { PressableScale } from '@/components/ui/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -20,7 +21,7 @@ export function Pager({ page, pageCount, onChange }: PagerProps) {
   const isLast = page >= pageCount - 1;
 
   const button = (label: string, target: number, disabled: boolean, accessibilityLabel: string) => (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }}
@@ -35,7 +36,7 @@ export function Pager({ page, pageCount, onChange }: PagerProps) {
       <ThemedText type="smallBold" style={{ color: theme.primary }}>
         {label}
       </ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 
   return (
