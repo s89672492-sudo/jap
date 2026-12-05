@@ -1,9 +1,11 @@
 import { SymbolView } from 'expo-symbols';
+import { useIsFocused } from 'expo-router';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { JapaneseText } from '@/components/ui/japanese-text';
+import { useModeActive } from '@/components/ui/keep-alive';
 import { Spacing } from '@/constants/theme';
 import type { ScriptLine } from '@/data/exam';
 import { useTheme } from '@/hooks/use-theme';
@@ -53,11 +55,38 @@ export function ListeningPlayer({
   const play = () => {
     stop.current?.();
     setPlaying(true);
-    stop.current = playSegments(listeningSegments(item), () => {
-      setPlaying(false);
-      onPlayedRef.current?.();
-    });
+    stop.current = playSegments(
+      listeningSegments(item),
+      () => {
+        setPlaying(false);
+        onPlayedRef.current?.();
+      },
+      // 被別的地方停掉（切頁、進背景）：按鈕恢復成可以再播
+      () => setPlaying(false),
+    );
   };
+
+  const halt = () => {
+    stop.current?.();
+    stop.current = null;
+    setPlaying(false);
+  };
+
+  // 切到別的分頁、切到別的練習模式、App 進背景時，整段聽解停下來，不會在背後繼續唸
+  const focused = useIsFocused();
+  const active = useModeActive();
+  const onHidden = useEffectEvent(() => {
+    if (stop.current) halt();
+  });
+  useEffect(() => {
+    if (!focused || !active) onHidden();
+  }, [focused, active]);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') onHidden();
+    });
+    return () => sub.remove();
+  }, []);
 
   const autoPlay = useEffectEvent(() => {
     if (allowReplay || !played) play();

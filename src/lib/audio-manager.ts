@@ -1,6 +1,6 @@
 import type { ScriptSpeaker } from '@/data/exam';
 import type { ExamRoundQuestion } from '@/lib/quiz';
-import { speakLineAndWait, stopSpeaking } from '@/lib/speech';
+import { speakLineAndWait, speechStopCount, stopSpeaking } from '@/lib/speech';
 
 /**
  * 聽解播放：依 JLPT 各大題的流程，把一題要唸的內容排成一段一段依序播放。
@@ -71,18 +71,26 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * 依序播放；全部播完才呼叫 onDone（中途停止不算播完）。回傳停止播放的函式。
+ * 別的地方呼叫 stopSpeaking()（切換頁面、App 進背景…）也會讓整段停下，這時呼叫 onStopped。
  */
-export function playSegments(segments: Segment[], onDone?: () => void): () => void {
+export function playSegments(
+  segments: Segment[],
+  onDone?: () => void,
+  onStopped?: () => void,
+): () => void {
   let cancelled = false;
+  stopSpeaking();
+  const startedAt = speechStopCount();
+  const stopped = () => cancelled || speechStopCount() !== startedAt;
   (async () => {
-    stopSpeaking();
     for (const segment of segments) {
-      if (cancelled) return;
+      if (stopped()) break;
       await speakLineAndWait(segment.text, segment.speaker);
-      if (cancelled) return;
+      if (stopped()) break;
       if (segment.pauseAfterMs) await wait(segment.pauseAfterMs);
     }
-    if (!cancelled) onDone?.();
+    if (stopped()) onStopped?.();
+    else onDone?.();
   })();
   return () => {
     cancelled = true;
