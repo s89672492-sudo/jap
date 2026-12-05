@@ -16,6 +16,7 @@ import { EXAM_BY_LEVEL, EXAM_TYPE_LABELS, FROZEN_BY_LEVEL, type ExamQuestion } f
 import { type JlptLevel } from '@/data/vocab';
 import { useQuizRound } from '@/hooks/use-quiz-round';
 import { useFuriganaLoaded } from '@/lib/furigana';
+import { isRejectedGenerated } from '@/data/exam/rejected-generated';
 import { getGeneratedQuestion, parseGeneratedId } from '@/lib/generated-exam';
 import {
   buildExamRound,
@@ -66,7 +67,8 @@ function ReviewQuizContent({
   const missedExam = [
     ...[...EXAM_BY_LEVEL[level], ...FROZEN_BY_LEVEL[level]].filter((q) => mistakes.has(q.id)),
     ...[...mistakes]
-      .filter((id) => parseGeneratedId(id)?.level === level)
+      // 人工檢查後排除的題目（兩個以上的選項都說得通）不再拿來複習
+      .filter((id) => parseGeneratedId(id)?.level === level && !isRejectedGenerated(id))
       .map(getGeneratedQuestion)
       .filter((q): q is ExamQuestion => q !== null),
   ];

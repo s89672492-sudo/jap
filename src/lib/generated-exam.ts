@@ -3,6 +3,7 @@ import type { GrammarPoint } from '@/data/grammar';
 import { getAllLevels, type AllLevelData } from '@/data/level-data';
 import { JLPT_LEVELS, type JlptLevel, type VocabWord } from '@/data/vocab';
 import { REAL_WORDS } from '@/data/exam/real-words';
+import { isRejectedGenerated } from '@/data/exam/rejected-generated';
 import { lookupFurigana, parseRuby, splitsRuby, type RubySegment } from '@/lib/furigana';
 
 /**
@@ -575,7 +576,7 @@ export function getGeneratedBank(level: JlptLevel, type: GeneratedType): ExamQue
   return bank;
 }
 
-/** 某個等級、某種題型可以拿來自動出題的題目 id（還沒確認出不出得了題，出題時才知道） */
+/** 某個等級、某種題型可以拿來自動出題的題目 id（還沒確認出不出得了題，出題時才知道；已排除人工檢查不合格的題目） */
 export function generatedCandidateIds(level: JlptLevel, type: GeneratedType): string[] {
   const sourceIds =
     type === 'grammar'
@@ -585,7 +586,10 @@ export function generatedCandidateIds(level: JlptLevel, type: GeneratedType): st
       : data()
           .byLevel[level].words.filter((w) => w.example)
           .map((w) => w.id);
-  return sourceIds.map((sourceId) => PREFIX[type] + sourceId);
+  // 人工檢查後排除的題目（兩個以上的選項都說得通）不再出
+  return sourceIds
+    .map((sourceId) => PREFIX[type] + sourceId)
+    .filter((id) => !isRejectedGenerated(id));
 }
 
 /** 自動出的題目 id 屬於哪個等級、哪種題型 */

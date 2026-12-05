@@ -449,7 +449,8 @@ for (const lv of LEVELS) {
     paperIds.add(paper.id);
     if (paper.level !== lv.toUpperCase()) error(where, '等級不一致');
     let previous = 0;
-    for (const version of paper.versions ?? []) {
+    const versions = paper.versions ?? [];
+    for (const version of versions) {
       const at = `${where} 第 ${version.version} 版`;
       if (!(version.version > previous)) error(at, '版本號要遞增');
       previous = version.version;
@@ -460,6 +461,8 @@ for (const lv of LEVELS) {
         if (!examById.has(id)) error(at, `找不到題目 ${id}（固定考卷只能用自編題目）`);
         else if (!id.startsWith(`${lv}-`)) error(at, `題目 ${id} 不是這個等級的`);
       }
+      // 只比對最新版：舊版本的作答紀錄另存考卷快照，題庫修正後舊版的內容本來就會不同
+      if (version !== versions[versions.length - 1]) continue;
       const hash = hashText(JSON.stringify(paperContent(ids)));
       if (version.contentHash !== hash) {
         error(

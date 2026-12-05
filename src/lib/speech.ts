@@ -59,8 +59,20 @@ export async function speakScript(lines: ScriptLine[], question: string) {
   speak(question);
 }
 
-/** 停止目前的語音（例如離開聽解題時） */
+/**
+ * 每次停止語音就加一。聽解是一句一句排著播的，只停掉目前這一句的話，
+ * 下一句還是會接著唸；排播的迴圈每唸一句前比對這個數字，變了就整段停下。
+ */
+let stopCount = 0;
+
+/** 目前的停止次數（排播開始時記下來，之後用來判斷有沒有被停止） */
+export function speechStopCount(): number {
+  return stopCount;
+}
+
+/** 停止目前的語音，連同還沒唸的聽解句子一起取消（例如離開聽解題、切換頁面時） */
 export function stopSpeaking() {
+  stopCount += 1;
   Speech.stop();
 }
 
