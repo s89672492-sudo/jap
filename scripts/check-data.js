@@ -341,6 +341,11 @@ for (const lv of LEVELS) {
   if (fs.existsSync(path.join(DATA, listeningFile))) {
     bank.push(...loadTs(listeningFile)[`${lv.toUpperCase()}_LISTENING_BANK`]);
   }
+  // 實戰難度題（N5、N4）
+  const hardFile = `exam/bank/${lv}-hard.ts`;
+  if (fs.existsSync(path.join(DATA, hardFile))) {
+    bank.push(...loadTs(hardFile)[`${lv.toUpperCase()}_HARD_BANK`]);
+  }
   const listeningFile2 = `exam/bank/${lv}-listening-2.ts`;
   if (fs.existsSync(path.join(DATA, listeningFile2))) {
     bank.push(...loadTs(listeningFile2)[`${lv.toUpperCase()}_LISTENING_BANK_2`]);

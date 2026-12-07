@@ -45,12 +45,17 @@ const item = (
 ): BlueprintItem => ({ subcategory, type, officialCount });
 
 const MIX: Record<ExamDifficulty, number> = { 1: 0.3, 2: 0.5, 3: 0.2 };
+/**
+ * N5、N4 的隨機組卷：使用者考完正式考試回報練習題太簡單，提高進階題比例
+ * （題庫有對應的實戰難度題，見 data/exam/bank/n5-hard.ts、n4-hard.ts）。
+ */
+const HARD_MIX: Record<ExamDifficulty, number> = { 1: 0.1, 2: 0.45, 3: 0.45 };
 
 const N5: LevelBlueprint = {
   level: 'N5',
   timesVerified: true,
   countsVerified: false,
-  difficultyMix: MIX,
+  difficultyMix: HARD_MIX,
   sittings: [
     {
       label: '言語知識（文字・語彙）',
@@ -94,7 +99,7 @@ const N4: LevelBlueprint = {
   level: 'N4',
   timesVerified: true,
   countsVerified: false,
-  difficultyMix: MIX,
+  difficultyMix: HARD_MIX,
   sittings: [
     {
       label: '言語知識（文字・語彙）',
