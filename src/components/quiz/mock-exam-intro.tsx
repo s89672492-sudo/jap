@@ -140,6 +140,8 @@ export function MockExamIntro({ level, onStart, onOpenRecord }: MockExamIntroPro
   const [mode, setMode] = useState<MockExamMode>('official');
   const [paperId, setPaperId] = useState(RANDOM_PAPER_ID);
   const papers = fixedPapers(level);
+  // 預定的回數之外又加的回數（例如第 6 回實戰難度）也要顯示
+  const paperSlots = Math.max(PLANNED_PAPERS, ...papers.map((p) => p.number));
   const paper = findPaper(level, paperId);
   // 換等級時回到隨機組卷
   if (paperId !== RANDOM_PAPER_ID && !paper) setPaperId(RANDOM_PAPER_ID);
@@ -237,12 +239,15 @@ export function MockExamIntro({ level, onStart, onOpenRecord }: MockExamIntroPro
             selected={paperId === RANDOM_PAPER_ID}
             onPress={() => setPaperId(RANDOM_PAPER_ID)}
           />
-          {Array.from({ length: PLANNED_PAPERS }, (_, i) => {
+          {Array.from({ length: paperSlots }, (_, i) => {
             const fixed = papers.find((p) => p.number === i + 1);
+            const label = fixed
+              ? `第 ${i + 1} 回${fixed.badge ? `・${fixed.badge}` : ''}`
+              : `第 ${i + 1} 回（準備中）`;
             return (
               <PaperChip
                 key={i}
-                label={fixed ? `第 ${i + 1} 回` : `第 ${i + 1} 回（準備中）`}
+                label={label}
                 selected={fixed !== undefined && paperId === fixed.id}
                 onPress={fixed ? () => setPaperId(fixed.id) : undefined}
               />

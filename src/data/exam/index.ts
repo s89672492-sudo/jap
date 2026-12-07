@@ -8,9 +8,11 @@ import { N2_LISTENING_BANK } from './bank/n2-listening';
 import { N3_EXAM_BANK } from './bank/n3';
 import { N3_LISTENING_BANK } from './bank/n3-listening';
 import { N4_EXAM_BANK } from './bank/n4';
+import { N4_HARD_BANK } from './bank/n4-hard';
 import { N4_LISTENING_BANK } from './bank/n4-listening';
 import { N4_LISTENING_BANK_2 } from './bank/n4-listening-2';
 import { N5_EXAM_BANK } from './bank/n5';
+import { N5_HARD_BANK } from './bank/n5-hard';
 import { N5_LISTENING_BANK } from './bank/n5-listening';
 import { N5_LISTENING_BANK_2 } from './bank/n5-listening-2';
 import { N1_FROZEN } from './frozen/n1';
@@ -53,8 +55,8 @@ export type {
 
 const RAW_EXAM: Record<JlptLevel, ExamQuestion[]> = {
   // 原有的 50 題＋擴充題庫（新題型、讀解題組）
-  N5: [...N5_EXAM, ...N5_EXAM_BANK, ...N5_LISTENING_BANK, ...N5_LISTENING_BANK_2],
-  N4: [...N4_EXAM, ...N4_EXAM_BANK, ...N4_LISTENING_BANK, ...N4_LISTENING_BANK_2],
+  N5: [...N5_EXAM, ...N5_EXAM_BANK, ...N5_LISTENING_BANK, ...N5_LISTENING_BANK_2, ...N5_HARD_BANK],
+  N4: [...N4_EXAM, ...N4_EXAM_BANK, ...N4_LISTENING_BANK, ...N4_LISTENING_BANK_2, ...N4_HARD_BANK],
   N3: [...N3_EXAM, ...N3_EXAM_BANK, ...N3_LISTENING_BANK],
   N2: [...N2_EXAM, ...N2_EXAM_BANK, ...N2_LISTENING_BANK],
   N1: [...N1_EXAM, ...N1_EXAM_BANK, ...N1_LISTENING_BANK],
