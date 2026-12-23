@@ -1405,4 +1405,30 @@ export const N5_GRAMMAR: GrammarPoint[] = [
     tip: '用於句首表轉折，比「しかし」口語；句中逆接要用「が」或「けど」。',
     quiz: { blank: 'でも', distractors: ['それとも', 'どうして', 'だから'] },
   },
+  {
+    id: 'n5-g121',
+    pattern: 'お〜／ご〜（美化語）',
+    connection: 'お／ご ＋ 名詞',
+    meaning: '（禮貌、客氣的說法）',
+    example: {
+      ja: 'お名前を書いてください。',
+      zh: '請寫您的名字。',
+      highlight: 'お名前',
+    },
+    tip: '和語多用「お」（お名前・お水），漢語多用「ご」（ご家族・ご住所）；「お電話」「お茶」是例外。',
+    quiz: { blank: 'お', distractors: ['ご', 'の', 'を'] },
+  },
+  {
+    id: 'n5-g122',
+    pattern: '〜に（頻率）',
+    connection: '期間 ＋ に ＋ 次數',
+    meaning: '每〜幾次',
+    example: {
+      ja: '一週間に二回、プールへ行きます。',
+      zh: '一星期去兩次游泳池。',
+      highlight: '一週間に二回',
+    },
+    tip: '「期間＋に＋次數」表示頻率：一日に三回・一か月に一度。',
+    quiz: { blank: 'に', distractors: ['を', 'が', 'も'] },
+  },
 ];

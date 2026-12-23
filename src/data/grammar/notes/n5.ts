@@ -1355,4 +1355,24 @@ export const N5_GRAMMAR_NOTES: GrammarNotes = {
       },
     ],
   },
+  'n5-g121': {
+    similar: [{ pattern: '〜の（所屬）', diff: '我的〜、你的〜', id: 'n5-g60' }],
+    mistakes: [
+      {
+        wrong: 'わたしのお名前はリンです。',
+        right: 'わたしの名前はリンです。',
+        why: '說自己的東西不加「お」「ご」。',
+      },
+    ],
+  },
+  'n5-g122': {
+    similar: [{ pattern: '〜に（時間）', diff: '在幾點、哪一天', id: 'n5-g47' }],
+    mistakes: [
+      {
+        wrong: '一週間で二回、プールへ行きます。（想說固定的頻率）',
+        right: '一週間に二回、プールへ行きます。',
+        why: '說固定的頻率用「に」；「で」是花了多少時間。',
+      },
+    ],
+  },
 };
