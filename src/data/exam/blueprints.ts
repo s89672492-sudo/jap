@@ -191,7 +191,7 @@ const N2: LevelBlueprint = {
   level: 'N2',
   timesVerified: true,
   countsVerified: false,
-  difficultyMix: MIX,
+  difficultyMix: HARD_MIX,
   sittings: [
     {
       label: '言語知識（文字・語彙・文法）・讀解',
