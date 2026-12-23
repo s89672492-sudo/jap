@@ -44,9 +44,8 @@ const item = (
   officialCount: number,
 ): BlueprintItem => ({ subcategory, type, officialCount });
 
-const MIX: Record<ExamDifficulty, number> = { 1: 0.3, 2: 0.5, 3: 0.2 };
 /**
- * 有實戰難度題的等級（data/exam/bank/nX-hard.ts）用的隨機組卷比例：
+ * 隨機組卷的難度比例。各級都有實戰難度題（data/exam/bank/nX-hard.ts）；
  * 使用者考完正式考試回報練習題太簡單，所以提高進階題比例。
  */
 const HARD_MIX: Record<ExamDifficulty, number> = { 1: 0.1, 2: 0.45, 3: 0.45 };
@@ -233,7 +232,7 @@ const N1: LevelBlueprint = {
   level: 'N1',
   timesVerified: true,
   countsVerified: false,
-  difficultyMix: MIX,
+  difficultyMix: HARD_MIX,
   sittings: [
     {
       label: '言語知識（文字・語彙・文法）・讀解',
