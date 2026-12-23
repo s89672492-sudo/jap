@@ -257,7 +257,7 @@ export function MockExamIntro({ level, onStart, onOpenRecord }: MockExamIntroPro
         <ThemedText type="small" themeColor="textSecondary">
           {paper
             ? `${paper.title}（第 ${latestPaperVersion(paper).version} 版）：題目和選項順序每次都一樣，適合重考比較進步。`
-            : '隨機組卷：依 JLPT 題型比例從題庫挑題，優先出錯題本和沒考過的題目，同一篇文章不會出兩次。'}
+            : '隨機組卷：依 JLPT 題型比例從題庫挑題，先出沒考過的題目，錯題本的題目最多三分之一；同一個詞、同一篇文章不會考兩次。'}
         </ThemedText>
         <ThemedText type="smallBold">時間</ThemedText>
         <SegmentedControl options={MODE_OPTIONS} value={mode} onChange={setMode} />
