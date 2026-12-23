@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AnswerOption, type AnswerState } from './answer-option';
 import { ExamSentence } from './exam-sentence';
@@ -35,6 +36,9 @@ const SUBCATEGORY_PROMPTS: Partial<Record<string, string>> = {
   'quick-response': '聽一句話，再聽三個回答，選出最適合的回答。',
 };
 
+/** 正式考試時，題目紙上只印選項、沒有印問題的大題 */
+const HEARD_QUESTIONS = new Set(['task', 'point', 'integrated-listening']);
+
 /** 一題模擬試題：（讀解的文章或聽解的播放器）、題目、四個選項，作答後顯示解說 */
 export function ExamQuestionView({
   item,
@@ -49,8 +53,14 @@ export function ExamQuestionView({
   // 概要理解、發話表現、即時應答：選項用唸的，作答時只顯示號碼，作答後才顯示文字
   const spoken = hasSpokenOptions(item);
   const showOptionText = !spoken || (reveal && picked !== null);
+  // 正式模式：和真正的題目紙一樣只印選項，問題要用聽的。聽不到聲音時可以打開文字
+  const [openedId, setOpenedId] = useState<string | null>(null);
+  const heardOnly =
+    listening?.allowReplay === false &&
+    HEARD_QUESTIONS.has(question.subcategory ?? '') &&
+    openedId !== question.id;
   // 概要理解的問題也是用唸的（聽完才知道問什麼），作答前不顯示
-  const showSentence = question.subcategory !== 'summary' || showOptionText;
+  const showSentence = !heardOnly && (question.subcategory !== 'summary' || showOptionText);
 
   return (
     <>
@@ -74,6 +84,21 @@ export function ExamQuestionView({
         />
       )}
       {showSentence && <ExamSentence sentence={question.sentence} furigana={question.furigana} />}
+      {heardOnly && (
+        <View style={styles.heardOnly}>
+          <ThemedText type="small" themeColor="textSecondary">
+            和正式考試一樣，問題只用唸的，題目紙上只有選項。
+          </ThemedText>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setOpenedId(question.id)}
+            style={({ pressed }) => [styles.reveal, pressed && styles.pressed]}>
+            <ThemedText type="smallBold" style={{ color: theme.gold }}>
+              聽不到聲音？顯示問題
+            </ThemedText>
+          </Pressable>
+        </View>
+      )}
       <View style={styles.options}>
         {options.map((option, i) => (
           <AnswerOption
@@ -141,6 +166,17 @@ export function ExamQuestionView({
 const styles = StyleSheet.create({
   options: {
     gap: Spacing.two,
+  },
+  heardOnly: {
+    gap: Spacing.half,
+  },
+  reveal: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: 44,
+  },
+  pressed: {
+    opacity: 0.7,
   },
   notes: {
     gap: Spacing.one,

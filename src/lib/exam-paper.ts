@@ -25,14 +25,14 @@ import type { ExamRoundQuestion } from '@/lib/quiz';
  * 考卷引擎：依等級藍圖（data/exam/blueprints.ts）組卷。
  * - 固定考卷：模擬考第 1〜5 回，題目和選項順序每次都一樣（data/exam/papers）
  * - 隨機考卷：用種子決定選題和選項順序，優先出錯題和沒考過的題，控制題型和難度比例，
- *   同一篇文章（題組）只出一次
+ *   同一篇文章（題組）只出一次，同一個字或句型也只考一次
  * 題庫不夠的大問就少出幾題，不會為了湊數產生題目。
  */
 
 /** 隨機考卷的 paperId */
 export const RANDOM_PAPER_ID = 'random';
 /** 隨機組卷規則的版本：規則改變時加一，紀錄裡可以分辨用哪一版規則組的 */
-export const RANDOM_PAPER_VERSION = 3;
+export const RANDOM_PAPER_VERSION = 4;
 
 /** 一節考試（考生一次坐下來作答、一起計時的範圍） */
 export type Sitting = {
@@ -51,7 +51,7 @@ export type MockSitting = Sitting & {
 export type PickHistory = {
   /** 答錯、還沒複習掉的題目 id（錯題本） */
   mistakes: ReadonlySet<string>;
-  /** 模擬考考過的題目 id */
+  /** 模擬考考過的題目 id，依考的先後排（最久以前考的在前面） */
   seen: ReadonlySet<string>;
 };
 
@@ -222,69 +222,114 @@ function unitInfos(level: JlptLevel, ids: string[]): UnitInfo[] {
 }
 
 /**
- * 選出一個大問的題目：
- * 錯題本裡的題目（最多三分之一）→ 沒考過的 → 都考過了才出考過的；
- * 同一層裡依難度比例挑，挑不滿再不管難度補上。
+ * 自動出的題目（由單字、文法例句產生）在一個大問裡佔幾成。
+ * 自編題的干擾選項比較像正式考試，所以佔大多數；自動出題種類多，留一部分讓每次考的字不一樣。
+ */
+const GENERATED_SHARE = 1 / 3;
+
+/** 題目考的字或句型：同一份考卷不重複考同一個（例如讀法考過「経験」，表記就不再考） */
+function testedTarget(question: ExamQuestion): string | null {
+  switch (question.type) {
+    case 'kanji-reading':
+    case 'paraphrase':
+      return question.sentence.match(/［(.+?)］/)?.[1] ?? null;
+    case 'orthography':
+    case 'context':
+    case 'grammar':
+      return question.options[0];
+    case 'usage':
+      return question.sentence;
+    default:
+      return null;
+  }
+}
+
+/** 一份考卷裡已經用掉的東西 */
+type Used = { units: Set<string>; targets: Set<string> };
+
+/**
+ * 選出一個大問的題目。順序：
+ * 1. 錯題本裡的題目（最多三分之一）
+ * 2. 沒考過的自編題，依難度比例
+ * 3. 沒考過的自動出題，補到 GENERATED_SHARE（都算「標準」難度）
+ * 4. 還不夠：沒考過的自編題，不管難度
+ * 5. 還不夠：考過的自編題，從最久以前考的開始（history.seen 是依考的先後排的）
+ * 6. 還不夠：其他自動出題，最後才是會超過題數的題組（題組不拆開）
+ * 每一輪都避開這份考卷已經考過的字和句型；最後一輪才放寬。
  */
 function pickUnits(
   infos: UnitInfo[],
   quota: number,
   history: PickHistory,
   mix: Record<ExamDifficulty, number>,
-  used: Set<string>,
+  used: Used,
   rng: Rng,
 ): ExamQuestion[] {
-  const available = infos.filter((u) => !used.has(u.key));
-  const shuffled = seededShuffle(available, rng);
+  const shuffled = seededShuffle(
+    infos.filter((u) => !used.units.has(u.key)),
+    rng,
+  );
   const isMistake = (u: UnitInfo) => u.ids.some((id) => history.mistakes.has(id));
   const isSeen = (u: UnitInfo) => u.ids.every((id) => history.seen.has(id));
-  const mistakes = shuffled.filter(isMistake).slice(0, Math.ceil(quota / 3));
-  const ordered = [
-    ...mistakes,
-    ...shuffled.filter((u) => !mistakes.includes(u) && !isSeen(u)),
-    ...shuffled.filter((u) => !mistakes.includes(u) && isSeen(u)),
-  ];
+  const isGenerated = (u: UnitInfo) => isGeneratedId(u.ids[0]);
 
+  const maxGenerated = infos.some(isGenerated) ? Math.floor(quota * GENERATED_SHARE) : 0;
   const target: Record<ExamDifficulty, number> = {
     1: Math.round(quota * mix[1]),
-    2: Math.round(quota * mix[2]),
+    2: Math.round(quota * mix[2]) - maxGenerated,
     3: Math.round(quota * mix[3]),
   };
   const count: Record<ExamDifficulty, number> = { 1: 0, 2: 0, 3: 0 };
   const picked: ExamQuestion[] = [];
-  const skipped: Unit[] = [];
-  // 第一輪：依難度比例；沒標難度的題目算「標準」
-  for (const info of ordered) {
-    if (picked.length >= quota) break;
-    const unit = info.load();
-    if (!unit) continue;
-    // 難度已經夠了，或題組放進去會超過題數：先留著，之後再補
-    if (
-      count[unit.difficulty] >= Math.max(1, target[unit.difficulty]) ||
-      picked.length + unit.questions.length > quota
-    ) {
-      skipped.push(unit);
-      continue;
+
+  type Limits = { difficulty?: boolean; repeat?: boolean; overflow?: boolean };
+  const pick = (candidates: UnitInfo[], max: number, limits: Limits = {}) => {
+    for (const info of candidates) {
+      if (picked.length >= max) return;
+      if (used.units.has(info.key)) continue;
+      const unit = info.load();
+      if (!unit) continue;
+      if (limits.difficulty && count[unit.difficulty] >= Math.max(1, target[unit.difficulty]))
+        continue;
+      if (!limits.overflow && picked.length + unit.questions.length > quota) continue;
+      const targets = unit.questions.map(testedTarget).filter((t): t is string => t !== null);
+      if (!limits.repeat && targets.some((t) => used.targets.has(t))) continue;
+      count[unit.difficulty] += unit.questions.length;
+      picked.push(...unit.questions);
+      used.units.add(unit.key);
+      for (const t of targets) used.targets.add(t);
     }
-    count[unit.difficulty] += unit.questions.length;
-    picked.push(...unit.questions);
-    used.add(unit.key);
+  };
+
+  const unseen = shuffled.filter((u) => !isSeen(u));
+  const unseenAuthored = unseen.filter((u) => !isGenerated(u));
+  const seenOrder = new Map([...history.seen].map((id, i) => [id, i]));
+  const lastSeen = (u: UnitInfo) => Math.max(...u.ids.map((id) => seenOrder.get(id) ?? -1));
+  const seen = shuffled.filter(isSeen).sort((a, b) => lastSeen(a) - lastSeen(b));
+  const everything = [...unseen, ...seen];
+
+  pick(shuffled.filter(isMistake), Math.ceil(quota / 3));
+  pick(unseenAuthored, quota - maxGenerated, { difficulty: true });
+  pick(unseen.filter(isGenerated), Math.min(quota, picked.length + maxGenerated));
+  pick(unseenAuthored, quota);
+  pick(
+    seen.filter((u) => !isGenerated(u)),
+    quota,
+  );
+  pick(everything, quota);
+  pick(everything, quota, { repeat: true });
+  pick(everything, quota, { repeat: true, overflow: true });
+  return seededShuffle(groupByUnit(picked), rng).flat();
+}
+
+/** 把同一篇文章的題目綁在一起，之後打亂順序時不拆開 */
+function groupByUnit(questions: ExamQuestion[]): ExamQuestion[][] {
+  const units = new Map<string, ExamQuestion[]>();
+  for (const q of questions) {
+    const key = q.groupId ?? q.id;
+    units.set(key, [...(units.get(key) ?? []), q]);
   }
-  // 第二輪：題目不夠時不管難度補上（先補放得下的）
-  for (const unit of skipped) {
-    if (picked.length >= quota) break;
-    if (picked.length + unit.questions.length > quota) continue;
-    picked.push(...unit.questions);
-    used.add(unit.key);
-  }
-  // 第三輪：還是不夠才用會超過題數的題組（題組不拆開）
-  for (const unit of skipped) {
-    if (picked.length >= quota) break;
-    if (used.has(unit.key)) continue;
-    picked.push(...unit.questions);
-    used.add(unit.key);
-  }
-  return picked;
+  return [...units.values()];
 }
 
 /**
@@ -298,7 +343,7 @@ export function buildRandomPaper(
 ): MockSitting[] {
   const blueprint = BLUEPRINTS[level];
   const rng = createRng(`${level}:${seed}`);
-  const used = new Set<string>();
+  const used: Used = { units: new Set(), targets: new Set() };
   return blueprint.sittings.map((sitting) => {
     const groups: { item: BlueprintItem; questions: ExamQuestion[] }[] = [];
     const infosFor = (subcategory: ExamSubcategory) =>

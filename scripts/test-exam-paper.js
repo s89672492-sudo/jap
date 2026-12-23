@@ -1,6 +1,7 @@
 /**
  * 考卷引擎測試（不需要瀏覽器）：npm run test:unit
- * 檢查固定考卷每次一樣、隨機考卷依種子重現、題型比例照藍圖、題組不重複、優先出沒考過的題目。
+ * 檢查固定考卷每次一樣、隨機考卷依種子重現、題型比例照藍圖、題組和考點不重複、
+ * 優先出沒考過的題目、自動出題的比例和難度。
  */
 const { loadModule } = require('./lib/ts-loader');
 
@@ -121,12 +122,67 @@ async function main() {
       { mistakes: new Set(wrong), seen: new Set() },
       'seed-9',
     );
-    const mistakeCount = withMistakes
-      .flatMap((s) => s.questions)
-      .filter((q) => wrong.includes(q.question.id)).length;
+    const quotaOf = Object.fromEntries(
+      blueprint.sittings.flatMap((x) => x.items.map((it) => [it.subcategory, it.officialCount])),
+    );
+    const mistakesBySub = {};
+    for (const q of withMistakes.flatMap((x) => x.questions))
+      if (wrong.includes(q.question.id))
+        mistakesBySub[q.question.subcategory] = (mistakesBySub[q.question.subcategory] ?? 0) + 1;
     ok(
       `${level} random includes some mistakes`,
-      mistakeCount > 0 && mistakeCount <= Math.ceil(wrong.length / 2) + 4,
+      Object.keys(mistakesBySub).length > 0 &&
+        Object.entries(mistakesBySub).every(([sub, n]) => n <= Math.ceil(quotaOf[sub] / 3)),
+    );
+    // 連續考三回：同一份考卷不重複考同一個字或句型、自動出題不超過三分之一、難度夠
+    const history = new Set();
+    let targetsOk = true;
+    let shareOk = true;
+    let hard = 0;
+    let total = 0;
+    const repeats = [];
+    for (let i = 0; i < 3; i++) {
+      const items = engine
+        .buildRandomPaper(level, { mistakes: new Set(), seen: history }, `run-${i}`)
+        .flatMap((x) => x.questions);
+      const targets = items
+        .map(({ question: q }) =>
+          q.type === 'kanji-reading' || q.type === 'paraphrase'
+            ? q.sentence.match(/［(.+?)］/)[1]
+            : q.type === 'orthography' || q.type === 'context' || q.type === 'grammar'
+              ? q.options[0]
+              : q.type === 'usage'
+                ? q.sentence
+                : null,
+        )
+        .filter(Boolean);
+      if (new Set(targets).size !== targets.length) targetsOk = false;
+      for (const sub of ['kanji-reading', 'orthography', 'context', 'grammar-form']) {
+        const inSub = items.filter((q) => q.question.subcategory === sub);
+        const generated = inSub.filter((q) => q.question.id.startsWith('gen-')).length;
+        if (i === 0 && generated > Math.floor(inSub.length / 3)) shareOk = false;
+      }
+      hard += items.filter((q) => q.question.difficulty === 3).length;
+      total += items.length;
+      repeats.push(items.filter((q) => history.has(q.question.id)).length);
+      items.forEach((q) => history.add(q.question.id));
+    }
+    ok(`${level} random never tests the same word twice`, targetsOk);
+    ok(`${level} random mostly authored`, shareOk);
+    ok(`${level} random at least a third advanced`, hard / total >= 1 / 3);
+    ok(`${level} second random paper is new`, repeats[0] === 0 && repeats[1] <= 2);
+    // 全部都考過時，從最久以前考的開始出
+    const everyId = loadModule('data/exam')
+      .EXAM_BY_LEVEL[level].filter((q) => q.subcategory === 'quick-response')
+      .map((q) => q.id);
+    const oldest = engine
+      .buildRandomPaper(level, { mistakes: new Set(), seen: new Set(everyId) }, 'old')
+      .flatMap((x) => x.questions)
+      .filter((q) => q.question.subcategory === 'quick-response')
+      .map((q) => everyId.indexOf(q.question.id));
+    ok(
+      `${level} random reuses the oldest first`,
+      oldest.length > 0 && Math.max(...oldest) < oldest.length,
     );
     if (level === 'N5' || level === 'N4') {
       console.log(
