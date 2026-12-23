@@ -7,7 +7,7 @@ import type { JlptLevel } from '@/data/vocab';
 export const LEVEL_COUNTS: Record<JlptLevel, { words: number; grammar: number; reading: number }> =
   {
     N5: { words: 1032, grammar: 122, reading: 70 },
-    N4: { words: 1594, grammar: 192, reading: 20 },
+    N4: { words: 1594, grammar: 192, reading: 70 },
     N3: { words: 2389, grammar: 224, reading: 20 },
     N2: { words: 2353, grammar: 227, reading: 20 },
     N1: { words: 2345, grammar: 263, reading: 20 },

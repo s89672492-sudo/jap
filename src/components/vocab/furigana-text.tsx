@@ -101,6 +101,8 @@ export function FuriganaText({
       accessible
       accessibilityLabel={stripRuby(annotated)}>
       {cells.map((cell, i) => {
+        // 換行（通知、時刻表等）：用一個佔滿整行、沒有高度的空格換到下一行
+        if (cell.text === '\n') return <View key={i} style={styles.lineBreak} />;
         const strong = cell.replaced || inRange(highlight, cell.start, cell.text.length);
         const lined = !cell.replaced && inRange(underline, cell.start, cell.text.length);
         return (
@@ -138,6 +140,10 @@ const styles = StyleSheet.create({
   },
   center: {
     justifyContent: 'center',
+  },
+  lineBreak: {
+    width: '100%',
+    height: 0,
   },
   cell: {
     alignItems: 'center',
