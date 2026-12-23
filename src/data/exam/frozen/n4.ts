@@ -1112,7 +1112,7 @@ export const N4_FROZEN: (ExamQuestion & { from: string })[] = [
     type: 'kanji-reading',
     sentence: '［祖父］は九十歳です。',
     furigana: '祖父は[九|きゅう][十歳|じゅっさい]です。',
-    options: ['そふ', 'そうふ', 'そぶ', 'そぷ'],
+    options: ['そふ', 'そうふ', 'ぞふ', 'そぷ'],
     explanation: '「祖父」讀作「そふ」，意思是「祖父」。\n例句：祖父九十歲。',
   },
   {
