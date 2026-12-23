@@ -18,6 +18,7 @@ import { N4_HARD_BANK } from './bank/n4-hard';
 import { N4_LISTENING_BANK } from './bank/n4-listening';
 import { N4_LISTENING_BANK_2 } from './bank/n4-listening-2';
 import { N4_MORE_BANK } from './bank/n4-more';
+import { N4_VOCAB_BANK } from './bank/n4-vocab';
 import { N5_EXAM_BANK } from './bank/n5';
 import { N5_HARD_BANK } from './bank/n5-hard';
 import { N5_LISTENING_BANK } from './bank/n5-listening';
@@ -78,6 +79,7 @@ const RAW_EXAM: Record<JlptLevel, ExamQuestion[]> = {
     ...N4_LISTENING_BANK_2,
     ...N4_HARD_BANK,
     ...N4_MORE_BANK,
+    ...N4_VOCAB_BANK,
   ],
   N3: [...N3_EXAM, ...N3_EXAM_BANK, ...N3_LISTENING_BANK, ...N3_HARD_BANK, ...N3_MORE_BANK],
   N2: [...N2_EXAM, ...N2_EXAM_BANK, ...N2_LISTENING_BANK, ...N2_HARD_BANK, ...N2_MORE_BANK],
