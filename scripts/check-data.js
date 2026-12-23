@@ -74,6 +74,7 @@ function checkOptions(where, options, count = 4) {
 
 // ── 單字與例句 ──
 const POS = new Set(['noun', 'verb', 'adjective', 'adverb']);
+const { MOVED_WORDS, levelOfItemId } = loadTs('vocab/moved.ts');
 const wordIds = new Map();
 let wordCount = 0;
 /** 各等級實際的數量（和 level-counts.ts 比對） */
@@ -85,7 +86,9 @@ for (const lv of LEVELS) {
     const where = `單字 ${w.id ?? '(沒有 id)'}`;
     wordCount++;
     if (!isText(w.id)) error(where, '缺少 id');
-    else if (!w.id.startsWith(`${lv}-`)) error(where, `id 和檔案等級（${lv}）不一致`);
+    // 改放到別的等級的字 id 不變，等級記在 vocab/moved.ts
+    else if (levelOfItemId(w.id) !== lv.toUpperCase())
+      error(where, `id 和檔案等級（${lv}）不一致（改放等級的字要記在 vocab/moved.ts）`);
     if (wordIds.has(w.id)) error(where, `id 重複（也在 ${wordIds.get(w.id)}）`);
     wordIds.set(w.id, lv);
     if (!isText(w.word)) error(where, '缺少單字');
@@ -482,6 +485,14 @@ for (const lv of LEVELS) {
 // ── 閱讀文章與插圖 ──
 const TOPICS = new Set(['生活', '文化', '社會', '自然', '科學', '推理']);
 const articleIds = new Map();
+/** 每個等級、每種難度的字數範圍（日文字數），難度標錯時會提醒 */
+const READING_LENGTH = {
+  n5: { easy: [70, 135], normal: [125, 210], hard: [200, 330] },
+  n4: { easy: [110, 215], normal: [205, 350], hard: [340, 560] },
+  n3: { easy: [140, 280], normal: [260, 465], hard: [425, 700] },
+  n2: { easy: [180, 350], normal: [370, 605], hard: [480, 920] },
+  n1: { easy: [190, 390], normal: [420, 720], hard: [680, 1150] },
+};
 for (const lv of LEVELS) {
   for (const a of load(`reading/${lv}.ts`)) {
     const where = `文章 ${a.id ?? '(沒有 id)'}`;
@@ -490,11 +501,17 @@ for (const lv of LEVELS) {
     articleIds.set(a.id, a);
     if (!isText(a.title) || !isText(a.titleZh)) error(where, '缺少標題');
     if (!TOPICS.has(a.topic)) error(where, `主題不正確：${a.topic}`);
+    const range = READING_LENGTH[lv][a.difficulty];
+    if (!range) error(where, `難度不正確：${a.difficulty}`);
     if (!Array.isArray(a.paragraphs) || a.paragraphs.length === 0) error(where, '沒有段落');
     a.paragraphs?.forEach((p, i) => {
       if (!isText(p.ja) || !isText(p.zh)) error(where, `第 ${i + 1} 段缺少日文或翻譯`);
     });
     const text = a.paragraphs?.map((p) => p.ja).join('') ?? '';
+    if (range && (text.length < range[0] || text.length > range[1])) {
+      warn(where, `${text.length} 字，和難度 ${a.difficulty}（${range.join('〜')} 字）不合`);
+    }
+    if (!a.questions?.length) error(where, '沒有閱讀理解題');
     for (const v of a.vocab ?? []) {
       if (!isText(v.word) || !isText(v.meaning) || !KANA.test(v.reading ?? '')) {
         error(where, `重點單字欄位錯誤：${JSON.stringify(v)}`);
@@ -529,8 +546,9 @@ checkImages('reading/covers.ts', (ids) => {
 });
 checkImages('reading/paragraph-images.ts', (ids) => {
   for (const [id, a] of articleIds) {
+    // r21 以後的文章只有封面，沒有段落插圖
     const count = ids.get(id) ?? 0;
-    if (count !== a.paragraphs.length)
+    if (count > 0 && count !== a.paragraphs.length)
       warn(`文章 ${id}`, `段落插圖 ${count} 張，段落 ${a.paragraphs.length} 段`);
   }
 });
@@ -550,6 +568,15 @@ for (const [plain, annotated] of Object.entries(map)) {
   const stripped = checkRuby(where, annotated);
   // 試題句子的注音版本刻意去掉了畫底線用的［］
   if (stripped !== plain.replace(/[［］]/g, '')) error(where, '去掉注音後和原句不一致');
+}
+
+// 閱讀文章：有漢字的標題、段落、問題、選項都要有注音
+for (const [id, a] of articleIds) {
+  const texts = [a.title, ...a.paragraphs.map((p) => p.ja)];
+  for (const q of a.questions) texts.push(q.question, ...q.options);
+  for (const text of texts) {
+    if (KANJI.test(text) && !map[text]) error(`文章 ${id}`, `沒有注音：${text.slice(0, 20)}`);
+  }
 }
 
 // ── 各等級數量（首頁、進度總覽用） ──

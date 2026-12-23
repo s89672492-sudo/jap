@@ -2,10 +2,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { PressableScale } from '@/components/ui/pressable-scale';
 import { ArticleCover } from './article-cover';
+import { DifficultyTag } from './difficulty-tag';
 
 import { ThemedText } from '@/components/themed-text';
 import { elevation, Spacing } from '@/constants/theme';
-import type { ReadingArticle } from '@/data/reading/types';
+import { DIFFICULTY_LABELS, type ReadingArticle } from '@/data/reading/types';
 import { useTheme } from '@/hooks/use-theme';
 import { useReadArticles } from '@/stores/reading-store';
 
@@ -28,7 +29,7 @@ export function ArticleList({ articles, onOpen }: ArticleListProps) {
             scaleTo={0.985}
             key={article.id}
             accessibilityRole="button"
-            accessibilityLabel={`${article.title}${done ? '，已讀' : ''}`}
+            accessibilityLabel={`${article.title}，難度${DIFFICULTY_LABELS[article.difficulty]}${done ? '，已讀' : ''}`}
             onPress={() => onOpen(article)}
             style={({ pressed }) => [
               styles.card,
@@ -43,9 +44,12 @@ export function ArticleList({ articles, onOpen }: ArticleListProps) {
               <ArticleCover id={article.id} topic={article.topic} size="thumb" />
             </View>
             <View style={styles.text}>
-              <ThemedText type="small" themeColor="textSecondary">
-                {article.topic === '推理' ? '🔍 推理' : article.topic}
-              </ThemedText>
+              <View style={styles.meta}>
+                <ThemedText type="small" themeColor="textSecondary">
+                  {article.topic === '推理' ? '🔍 推理' : article.topic}
+                </ThemedText>
+                <DifficultyTag difficulty={article.difficulty} />
+              </View>
               <ThemedText style={styles.title}>{article.title}</ThemedText>
               <ThemedText type="small" themeColor="textSecondary">
                 {article.titleZh}
@@ -88,6 +92,12 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
     gap: Spacing.half,
+  },
+  meta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
   },
   title: {
     fontSize: 18,

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ArticleCover, TOPIC_TINTS } from './article-cover';
 import { ArticleQuestions } from './article-questions';
+import { DifficultyTag } from './difficulty-tag';
 import { ReadingParagraph } from './reading-paragraph';
 import { ReadingVocabList } from './reading-vocab-list';
 
@@ -46,9 +47,12 @@ export function ArticleView({ article, onBack }: ArticleViewProps) {
       <ArticleCover id={article.id} topic={article.topic} size="banner" />
 
       <View style={styles.titleBlock}>
-        <ThemedText type="small" themeColor="textSecondary">
-          {article.id.slice(0, 2).toUpperCase()}・{article.topic}・{length} 字
-        </ThemedText>
+        <View style={styles.meta}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {article.id.slice(0, 2).toUpperCase()}・{article.topic}・{length} 字
+          </ThemedText>
+          <DifficultyTag difficulty={article.difficulty} />
+        </View>
         <JapaneseText text={article.title} fontSize={24} fontWeight={700} style={styles.title} />
         <ThemedText type="small" themeColor="textSecondary">
           {article.titleZh}
@@ -110,6 +114,12 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     gap: Spacing.one,
+  },
+  meta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
   },
   title: {
     fontSize: 24,

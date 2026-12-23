@@ -30,6 +30,9 @@ const SPEAKER_LABELS: Record<ScriptLine['speaker'], string> = {
   woman: '女',
 };
 
+/** 正式模式的重點理解，唸完問題後看選項的時間（毫秒） */
+const OFFICIAL_READ_MS = 10000;
+
 /**
  * 聽解題的播放器：換題時自動播放（依各大題的流程，見 lib/audio-manager.ts）。
  * 練習時可以再聽一次；正式模式播完就不能重播。作答後顯示逐字稿。
@@ -56,7 +59,8 @@ export function ListeningPlayer({
     stop.current?.();
     setPlaying(true);
     stop.current = playSegments(
-      listeningSegments(item),
+      // 正式模式的重點理解：多留一點時間先看選項
+      listeningSegments(item, allowReplay ? undefined : OFFICIAL_READ_MS),
       () => {
         setPlaying(false);
         onPlayedRef.current?.();

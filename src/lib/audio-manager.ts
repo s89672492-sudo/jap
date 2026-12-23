@@ -25,7 +25,7 @@ export function answerSeconds(item: ExamRoundQuestion): number {
 }
 
 /** 這一題要依序唸的內容 */
-export function listeningSegments(item: ExamRoundQuestion): Segment[] {
+export function listeningSegments(item: ExamRoundQuestion, pointReadMs = 3000): Segment[] {
   const { question, options } = item;
   const script = question.script ?? [];
   const spokenOptions = options.map((option, i) => ({
@@ -56,7 +56,7 @@ export function listeningSegments(item: ExamRoundQuestion): Segment[] {
     default: {
       // 課題理解、重點理解、概要理解：情境和問題 →（重點理解：先看選項的時間）→ 對話 → 再唸一次問題
       const [intro, ...dialogue] = script;
-      const readTime = question.subcategory === 'point' ? 3000 : 1000;
+      const readTime = question.subcategory === 'point' ? pointReadMs : 1000;
       return [
         ...(intro ? [{ text: intro.text, speaker: intro.speaker, pauseAfterMs: 300 }] : []),
         { text: question.sentence, pauseAfterMs: readTime },

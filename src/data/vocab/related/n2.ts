@@ -76,7 +76,6 @@ export const N2_RELATED: Record<string, WordRelation[]> = {
   'n2-364': [
     { kind: 'synonym', id: 'n3-421', word: '助ける', reading: 'たすける', meaning: '幫助、救' },
   ],
-  'n2-367': [{ kind: 'synonym', id: 'n5-030', word: '聞く', reading: 'きく', meaning: '聽、問' }],
   'n2-415': [{ kind: 'synonym', id: 'n2-1600', word: '温和', reading: 'おんわ', meaning: '溫和' }],
   'n2-417': [
     { kind: 'antonym', id: 'n2-1624', word: '大胆', reading: 'だいたん', meaning: '大膽' },

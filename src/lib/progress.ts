@@ -1,5 +1,6 @@
 import { LEVEL_COUNTS } from '@/data/level-counts';
 import { JLPT_LEVELS, type JlptLevel } from '@/data/vocab';
+import { levelOfItemId } from '@/data/vocab/moved';
 import { dateKey, readingStreak } from '@/lib/daily';
 import { masteryOf, type Mastery, type StoredCard } from '@/lib/srs';
 import type { StudyLog } from '@/stores/study-store';
@@ -18,10 +19,7 @@ export function kindOfId(id: string): ItemKind {
   return 'question';
 }
 
-export function levelOfId(id: string): JlptLevel | null {
-  const match = /(?:^|-)n([1-5])-/.exec(id);
-  return match ? (`N${match[1]}` as JlptLevel) : null;
-}
+export const levelOfId = levelOfItemId;
 
 export type LevelProgress = {
   /** 各學習狀態的單字數（沒有記憶卡的算新單字） */

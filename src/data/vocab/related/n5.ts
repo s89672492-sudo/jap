@@ -61,6 +61,15 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
   ],
   'n5-060': [{ kind: 'antonym', id: 'n5-061', word: '貸す', reading: 'かす', meaning: '借出' }],
   'n5-061': [{ kind: 'antonym', id: 'n5-060', word: '借りる', reading: 'かりる', meaning: '借入' }],
+  'n5-062': [
+    {
+      kind: 'synonym',
+      id: 'n4-1524',
+      word: 'ご存じ',
+      reading: 'ごぞんじ',
+      meaning: '知道（尊敬）',
+    },
+  ],
   'n5-064': [{ kind: 'antonym', id: 'n5-380', word: '立つ', reading: 'たつ', meaning: '站' }],
   'n5-065': [
     { kind: 'antonym', id: 'n5-726', word: '入れる', reading: 'いれる', meaning: '放進、裝入' },
@@ -105,7 +114,10 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
     { kind: 'antonym', id: 'n5-085', word: 'たくさん', reading: 'たくさん', meaning: '很多' },
     { kind: 'synonym', id: 'n5-095', word: 'ちょっと', reading: 'ちょっと', meaning: '稍微' },
   ],
-  'n5-085': [{ kind: 'antonym', id: 'n5-084', word: '少し', reading: 'すこし', meaning: '一點點' }],
+  'n5-085': [
+    { kind: 'antonym', id: 'n5-084', word: '少し', reading: 'すこし', meaning: '一點點' },
+    { kind: 'synonym', id: 'n5-998', word: '大勢', reading: 'おおぜい', meaning: '很多人' },
+  ],
   'n5-087': [
     { kind: 'synonym', id: 'n1-1526', word: '時折', reading: 'ときおり', meaning: '偶爾、有時' },
     { kind: 'synonym', id: 'n5-909', word: 'たまに', reading: 'たまに', meaning: '偶爾' },
@@ -166,7 +178,10 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
     { kind: 'synonym', id: 'n4-075', word: '美しい', reading: 'うつくしい', meaning: '美麗的' },
   ],
   'n5-146': [{ kind: 'synonym', id: 'n4-1269', word: '最も', reading: 'もっとも', meaning: '最' }],
-  'n5-151': [{ kind: 'synonym', id: 'n3-223', word: '現在', reading: 'げんざい', meaning: '目前' }],
+  'n5-151': [
+    { kind: 'antonym', id: 'n4-1483', word: '昔', reading: 'むかし', meaning: '從前、以前' },
+    { kind: 'synonym', id: 'n3-223', word: '現在', reading: 'げんざい', meaning: '目前' },
+  ],
   'n5-152': [{ kind: 'antonym', id: 'n5-011', word: '明日', reading: 'あした', meaning: '明天' }],
   'n5-160': [
     { kind: 'antonym', id: 'n5-162', word: '来週', reading: 'らいしゅう', meaning: '下週' },
@@ -205,6 +220,15 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
       meaning: '（稱呼）爸爸、父親',
     },
   ],
+  'n5-202': [
+    {
+      kind: 'synonym',
+      id: 'n5-1008',
+      word: 'お巡りさん',
+      reading: 'おまわりさん',
+      meaning: '警察先生（口語）',
+    },
+  ],
   'n5-208': [
     {
       kind: 'synonym',
@@ -217,12 +241,25 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
   'n5-221': [{ kind: 'antonym', id: 'n3-483', word: '健康', reading: 'けんこう', meaning: '健康' }],
   'n5-225': [{ kind: 'synonym', id: 'n2-1011', word: '国家', reading: 'こっか', meaning: '國家' }],
   'n5-227': [{ kind: 'synonym', id: 'n2-738', word: '企業', reading: 'きぎょう', meaning: '企業' }],
+  'n5-235': [
+    {
+      kind: 'synonym',
+      id: 'n5-1009',
+      word: 'お手洗い',
+      reading: 'おてあらい',
+      meaning: '廁所（較客氣）',
+    },
+  ],
   'n5-247': [{ kind: 'antonym', id: 'n5-248', word: '下', reading: 'した', meaning: '下面' }],
   'n5-248': [{ kind: 'antonym', id: 'n5-247', word: '上', reading: 'うえ', meaning: '上面' }],
   'n5-249': [{ kind: 'antonym', id: 'n5-250', word: '後ろ', reading: 'うしろ', meaning: '後面' }],
   'n5-250': [{ kind: 'antonym', id: 'n5-249', word: '前', reading: 'まえ', meaning: '前面' }],
   'n5-251': [{ kind: 'antonym', id: 'n5-252', word: '左', reading: 'ひだり', meaning: '左邊' }],
   'n5-252': [{ kind: 'antonym', id: 'n5-251', word: '右', reading: 'みぎ', meaning: '右邊' }],
+  'n5-254': [
+    { kind: 'antonym', id: 'n4-1485', word: '遠く', reading: 'とおく', meaning: '遠處' },
+    { kind: 'synonym', id: 'n5-1005', word: '辺', reading: 'へん', meaning: '附近、一帶' },
+  ],
   'n5-255': [
     { kind: 'antonym', id: 'n5-711', word: '縦', reading: 'たて', meaning: '縱、豎、長度' },
   ],
@@ -232,6 +269,12 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
   'n5-259': [{ kind: 'antonym', id: 'n5-258', word: '南', reading: 'みなみ', meaning: '南' }],
   'n5-261': [{ kind: 'antonym', id: 'n5-262', word: '出口', reading: 'でぐち', meaning: '出口' }],
   'n5-262': [{ kind: 'antonym', id: 'n5-261', word: '入口', reading: 'いりぐち', meaning: '入口' }],
+  'n5-292': [
+    { kind: 'synonym', id: 'n5-1007', word: '自動車', reading: 'じどうしゃ', meaning: '汽車' },
+  ],
+  'n5-306': [
+    { kind: 'synonym', id: 'n5-1011', word: '夕飯', reading: 'ゆうはん', meaning: '晚餐' },
+  ],
   'n5-335': [
     { kind: 'synonym', id: 'n4-544', word: 'テスト', reading: 'テスト', meaning: '測驗、小考' },
   ],
@@ -468,5 +511,27 @@ export const N5_RELATED: Record<string, WordRelation[]> = {
   ],
   'n5-909': [
     { kind: 'synonym', id: 'n5-087', word: '時々', reading: 'ときどき', meaning: '有時候' },
+  ],
+  'n5-988': [{ kind: 'antonym', id: 'n5-989', word: '黒', reading: 'くろ', meaning: '黑色' }],
+  'n5-989': [{ kind: 'antonym', id: 'n5-988', word: '白', reading: 'しろ', meaning: '白色' }],
+  'n5-998': [
+    { kind: 'synonym', id: 'n5-085', word: 'たくさん', reading: 'たくさん', meaning: '很多' },
+  ],
+  'n5-1005': [{ kind: 'synonym', id: 'n5-254', word: '近く', reading: 'ちかく', meaning: '附近' }],
+  'n5-1007': [{ kind: 'synonym', id: 'n5-292', word: '車', reading: 'くるま', meaning: '車子' }],
+  'n5-1008': [
+    { kind: 'synonym', id: 'n5-202', word: '警官', reading: 'けいかん', meaning: '警官' },
+  ],
+  'n5-1009': [
+    { kind: 'synonym', id: 'n5-235', word: 'トイレ', reading: 'トイレ', meaning: '廁所' },
+  ],
+  'n5-1011': [
+    { kind: 'synonym', id: 'n5-306', word: '晩ご飯', reading: 'ばんごはん', meaning: '晚餐' },
+  ],
+  'n3-139': [{ kind: 'antonym', id: 'n3-138', word: '細い', reading: 'ほそい', meaning: '細的' }],
+  'n3-138': [{ kind: 'antonym', id: 'n3-139', word: '太い', reading: 'ふとい', meaning: '粗的' }],
+  'n3-078': [
+    { kind: 'antonym', id: 'n4-422', word: '厚い', reading: 'あつい', meaning: '厚的' },
+    { kind: 'antonym', id: 'n3-493', word: '濃い', reading: 'こい', meaning: '濃的' },
   ],
 };

@@ -233,8 +233,8 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     connection: '動詞て形 ＋ あげる',
     meaning: '為別人做〜',
     example: {
-      ja: '妹に宿題を教えてあげました。',
-      zh: '我教妹妹寫作業。',
+      ja: 'わたしは妹に宿題を教えてあげました。',
+      zh: '我教妹妹做功課。',
       highlight: '教えてあげました',
     },
     tip: '我→別人；對長輩用「〜てさしあげる」，對晚輩・動物用「〜てやる」。當面對長輩使用會失禮。',
@@ -487,7 +487,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '出かけるところです',
     },
     tip: '辭書形＝正要、ている形＝正在、た形＝剛剛；「たばかり」強調心理上的剛剛，可隔較久。',
-    quiz: { blank: 'ところです', distractors: ['ばかりです', 'ことがあります', 'ようです'] },
+    quiz: { blank: 'ところです', distractors: ['ままです', 'たところです', 'ことがあります'] },
   },
   {
     id: 'n4-g37',
@@ -542,7 +542,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '金曜日までに',
     },
     tip: '「までに」表期限（之前某時完成一次）；「まで」表持續到某時。是常考對比。',
-    quiz: { blank: 'までに', distractors: ['までで', 'だけ', 'ほど'] },
+    quiz: { blank: 'までに', distractors: ['までで', 'しか', 'ほど'] },
   },
   {
     id: 'n4-g41',
@@ -650,7 +650,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     connection: '動詞て形 ＋ さしあげる',
     meaning: '為（長輩）做〜（謙讓）',
     example: {
-      ja: 'お客様に駅までの道を教えてさしあげた。',
+      ja: 'わたしはお客様に駅までの道を教えてさしあげた。',
       zh: '我告訴客人到車站的路。',
       highlight: '教えてさしあげた',
     },
@@ -670,7 +670,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     tip: 'もらう的謙讓語，主語為受惠者「我」，施惠長輩用「に」。',
     quiz: {
       blank: 'いただきました',
-      distractors: ['くださいました', 'やりました', 'いただけりました'],
+      distractors: ['くださいました', 'なさいました', 'いただけりました'],
     },
   },
   {
@@ -679,8 +679,8 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     connection: '動詞て形 ＋ くださる',
     meaning: '（長輩）為我做〜（尊敬）',
     example: {
-      ja: '刑事さんが事件の経緯を説明してくださった。',
-      zh: '刑警先生為我們說明了案件的經過。',
+      ja: '刑事さんが私に事件の経緯を説明してくださった。',
+      zh: '刑警向我說明了案件的經過。',
       highlight: '説明してくださった',
     },
     tip: 'くれる的尊敬語，長輩為我方做事；主語是長輩，用「が」。',
@@ -692,7 +692,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     connection: '動詞て形 ＋ やる',
     meaning: '為（晚輩、動物）做〜',
     example: {
-      ja: '弟に宿題を手伝ってやった。',
+      ja: 'わたしは弟の宿題を手伝ってやった。',
       zh: '我幫弟弟做了功課。',
       highlight: '手伝ってやった',
     },
@@ -800,7 +800,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '解いてもらいたい',
     },
     tip: '與「〜てほしい」意思相近；對方用「に」。對長輩用「〜ていただきたい」。',
-    quiz: { blank: 'もらいたい', distractors: ['もらえたい', 'くれたい', 'やりたい'] },
+    quiz: { blank: 'もらいたい', distractors: ['もらえたい', 'くれたい', 'くださりたい'] },
   },
   {
     id: 'n4-g59',
@@ -1006,7 +1006,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '警察に捕まえられた',
     },
     tip: '被動句的動作者一般用「に」；創作、發明等用「によって」，來源可用「から」。',
-    quiz: { blank: 'に', distractors: ['を', 'が', 'で'] },
+    quiz: { blank: 'に', distractors: ['を', 'が', 'へ'] },
   },
   {
     id: 'n4-g74',
@@ -1032,7 +1032,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: 'みんなを笑わせた',
     },
     tip: '自動詞使役的對象用「を」（みんなを笑わせる）；他動詞使役因已有を，對象改用に。',
-    quiz: { blank: 'を笑わせた', distractors: ['に笑わせた', 'が笑わせた', 'を笑わされた'] },
+    quiz: { blank: 'を笑わせた', distractors: ['へ笑わせた', 'を笑われた', 'を笑わされた'] },
   },
   {
     id: 'n4-g76',
@@ -1175,7 +1175,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     tip: '對對方或第三方表尊敬的「です」；不可用於自己（✗私は山田でいらっしゃいます）。',
     quiz: {
       blank: 'でいらっしゃいますか',
-      distractors: ['でございますか', 'でおりますか', 'でまいりますか'],
+      distractors: ['でいただきますか', 'でおりますか', 'でまいりますか'],
     },
   },
   {
@@ -1276,7 +1276,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '逃げたということだ',
     },
     tip: '「ということだ」為較正式的傳聞，同「そうだ（傳聞）」；別與「ところだ（正要/剛）」混淆。',
-    quiz: { blank: 'ということだ', distractors: ['というようだ', 'というそうだ', 'とかいうだ'] },
+    quiz: { blank: 'ということだ', distractors: ['というようだ', 'というほうだ', 'とかいうだ'] },
   },
   {
     id: 'n4-g94',
@@ -1298,7 +1298,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: 'いるだろうと思う',
     },
     tip: '「だろうと思う」可說，「でしょうと思う」是錯誤用法；名詞・な形不加だ。',
-    quiz: { blank: 'だろうと思う', distractors: ['でしょうと思う', 'ようと思う', 'そうと思う'] },
+    quiz: { blank: 'だろうと思う', distractors: ['だったと思う', 'ようと思う', 'そうと思う'] },
   },
   {
     id: 'n4-g96',
@@ -1567,7 +1567,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '読み終わった',
     },
     tip: '「ます形＋終わる」＝做完；意志性動作也可用「終える」。注意與「〜てしまう」的語感差異。',
-    quiz: { blank: '終わった', distractors: ['続けた', '終われた', '出した'] },
+    quiz: { blank: '終わった', distractors: ['続けた', '終われた', '合った'] },
   },
   {
     id: 'n4-g117',
@@ -1593,7 +1593,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '聞き直そう',
     },
     tip: '「ます形＋直す」＝重新再做一次（改正），如「書き直す・やり直す」。',
-    quiz: { blank: '直そう', distractors: ['終わろう', '出そう', '続けよう'] },
+    quiz: { blank: '直そう', distractors: ['終わろう', '上がろう', '始まろう'] },
   },
   {
     id: 'n4-g119',
@@ -1667,7 +1667,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '留守の間に',
     },
     tip: '「間に」後接一次性動作；與「うちに」相近，但「うちに」強調趁狀態改變之前。',
-    quiz: { blank: '間に', distractors: ['中で', 'うちで', 'ために'] },
+    quiz: { blank: '間に', distractors: ['中で', 'うちで', 'まで'] },
   },
   {
     id: 'n4-g125',
@@ -2392,7 +2392,7 @@ export const N4_GRAMMAR: GrammarPoint[] = [
       highlight: '一人ずつ',
     },
     tip: '「數量詞＋ずつ」表平均分配或每次相同數量：少しずつ・一つずつ。',
-    quiz: { blank: 'ずつ', distractors: ['ずって', 'まで', 'しか'] },
+    quiz: { blank: 'ずつ', distractors: ['ずって', 'ごろ', 'しか'] },
   },
   {
     id: 'n4-g182',
@@ -2406,5 +2406,138 @@ export const N4_GRAMMAR: GrammarPoint[] = [
     },
     tip: '「數量詞＋目」表順序第幾個：三つ目・二回目・一番目；單純數量不加目。',
     quiz: { blank: '目', distractors: ['個', '番', '回'] },
+  },
+  {
+    id: 'n4-g183',
+    pattern: '〜が必要だ',
+    connection: '名詞 ＋ が必要だ',
+    meaning: '需要〜',
+    example: {
+      ja: '外国へ行くとき、パスポートが必要です。',
+      zh: '去外國時需要護照。',
+      highlight: 'パスポートが必要です',
+    },
+    tip: '「必要」是な形容詞，前面用「が」；接名詞用「必要な書類」。',
+    quiz: { blank: '必要', distractors: ['上手', '元気', '親切'] },
+  },
+  {
+    id: 'n4-g184',
+    pattern: '〜に気がつく',
+    connection: '名詞 ＋ に気がつく',
+    meaning: '注意到〜；發現〜',
+    example: {
+      ja: '駅に着いてから、忘れ物に気がつきました。',
+      zh: '到了車站之後才發現忘了東西。',
+      highlight: '忘れ物に気がつきました',
+    },
+    tip: '「に」表示注意到的內容；動詞要加「こと」或「の」：忘れたことに気がつく。',
+    quiz: {
+      blank: '気がつきました',
+      distractors: ['気がしました', '気に入りました', '気になりました'],
+    },
+  },
+  {
+    id: 'n4-g185',
+    pattern: 'きっと〜',
+    connection: 'きっと ＋ 推測的句子',
+    meaning: '一定〜（推測）',
+    example: {
+      ja: 'あしたはきっと晴れるでしょう。',
+      zh: '明天一定會放晴吧。',
+      highlight: 'きっと晴れるでしょう',
+    },
+    tip: '說話的人很有把握的推測，常和「でしょう」「と思う」一起用。',
+    quiz: { blank: 'きっと', distractors: ['ぜひ', 'もし', 'ちっとも'] },
+  },
+  {
+    id: 'n4-g186',
+    pattern: 'ぜひ〜',
+    connection: 'ぜひ ＋ 〜たい／〜てください',
+    meaning: '務必〜；一定要〜',
+    example: {
+      ja: '日本へ来たら、ぜひうちに遊びに来てください。',
+      zh: '來日本的話，請務必來我家玩。',
+      highlight: 'ぜひうちに遊びに来てください',
+    },
+    tip: '強烈的希望或邀請，後面接「〜たい」「〜てください」。',
+    quiz: { blank: 'ぜひ', distractors: ['やっと', 'さっき', 'ちっとも'] },
+  },
+  {
+    id: 'n4-g187',
+    pattern: 'やっと〜',
+    connection: 'やっと ＋ 〜た',
+    meaning: '終於〜',
+    example: {
+      ja: '一時間待って、やっとバスが来ました。',
+      zh: '等了一小時，公車終於來了。',
+      highlight: 'やっとバスが来ました',
+    },
+    tip: '等了很久或花了工夫之後，期待的事實現了。',
+    quiz: { blank: 'やっと', distractors: ['ぜひ', 'もし', 'あまり'] },
+  },
+  {
+    id: 'n4-g188',
+    pattern: 'それに〜',
+    connection: '句子。それに、句子',
+    meaning: '而且〜',
+    example: {
+      ja: 'この店は安いです。それに、おいしいです。',
+      zh: '這家店很便宜，而且很好吃。',
+      highlight: 'それに、おいしいです',
+    },
+    tip: '加上同一個方向的理由或特點（好的加好的、壞的加壞的）。',
+    quiz: { blank: 'それに', distractors: ['または', 'たとえば', 'それでは'] },
+  },
+  {
+    id: 'n4-g189',
+    pattern: '〜または〜',
+    connection: '名詞 ＋ または ＋ 名詞',
+    meaning: '〜或〜',
+    example: {
+      ja: '黒または青のペンで書いてください。',
+      zh: '請用黑色或藍色的筆寫。',
+      highlight: '黒または青',
+    },
+    tip: '兩個當中哪一個都可以；多用在說明、公告。',
+    quiz: { blank: 'または', distractors: ['それに', 'けれども', 'だから'] },
+  },
+  {
+    id: 'n4-g190',
+    pattern: '全然〜ない',
+    connection: '全然 ＋ 〜ない',
+    meaning: '完全不〜',
+    example: {
+      ja: 'この問題は難しくて、全然わかりません。',
+      zh: '這題很難，完全不懂。',
+      highlight: '全然わかりません',
+    },
+    tip: '後面接否定，表示程度是零；「あまり〜ない」是不太。',
+    quiz: { blank: '全然', distractors: ['もっと', 'ちょうど', 'やっと'] },
+  },
+  {
+    id: 'n4-g191',
+    pattern: 'なかなか〜ない',
+    connection: 'なかなか ＋ 〜ない',
+    meaning: '怎麼也不〜；不容易〜',
+    example: {
+      ja: 'バスがなかなか来ません。',
+      zh: '公車一直不來。',
+      highlight: 'なかなか来ません',
+    },
+    tip: '期待的事一直沒有實現；後面接肯定時是「相當」（なかなかおもしろい）。',
+    quiz: { blank: 'なかなか', distractors: ['ちょうど', 'ぜひ', 'さっき'] },
+  },
+  {
+    id: 'n4-g192',
+    pattern: '〜なさる',
+    connection: '名詞 ＋ をなさる',
+    meaning: '做〜（「する」的尊敬語）',
+    example: {
+      ja: '先生は、休みの日に何をなさいますか。',
+      zh: '老師放假時都做些什麼？',
+      highlight: '何をなさいますか',
+    },
+    tip: '「する」的尊敬語，ます形是「なさいます」（不是「なさります」）。',
+    quiz: { blank: 'なさいます', distractors: ['いたします', 'まいります', 'いただきます'] },
   },
 ];
