@@ -1166,7 +1166,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
     meaning: '〜是什麼？',
     example: { ja: 'この白い粉は何ですか。', zh: '這個白色粉末是什麼？', highlight: '何ですか' },
     tip: '「何」後接です、の、時等讀「なん」，接を、が時讀「なに」。',
-    quiz: { blank: '何', distractors: ['だれ', 'いつ', 'いくら'] },
+    quiz: { blank: '何', distractors: ['だれ', 'いつ', 'どの'] },
   },
   {
     id: 'n5-g100',

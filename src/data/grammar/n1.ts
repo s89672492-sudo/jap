@@ -1871,7 +1871,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '推理力もさることながら',
     },
     tip: '「〜固然如此，〜更是」，重點在後項，多為正面評價；與「はもちろん」近義。',
-    quiz: { blank: 'もさることながら', distractors: ['はおろか', 'にひきかえ', 'をよそに'] },
+    quiz: { blank: 'もさることながら', distractors: ['はおろか', 'にかまけて', 'をよそに'] },
   },
   {
     id: 'n1-g139',
@@ -2537,7 +2537,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '驚くこと請け合いだ',
     },
     tip: '說話者強力保證「一定〜」，多用於推薦、宣傳。主觀斷定，接續以動詞為主。',
-    quiz: { blank: 'こと請け合いだ', distractors: ['ことはない', 'ことなしに', 'きらいがある'] },
+    quiz: { blank: 'こと請け合いだ', distractors: ['ずくめだ', 'ことなしに', 'きらいがある'] },
   },
   {
     id: 'n1-g189',
@@ -3183,7 +3183,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '重複對方用詞否定「哪有什麼〜可言」，口語。易混：でも何でもない（根本不是〜）。',
     quiz: {
       blank: 'も何もない',
-      distractors: ['に越したことはない', 'に限ったことではない', 'というものだ'],
+      distractors: ['に越したことはない', 'に限ったことではない', 'にかたくない'],
     },
   },
   {

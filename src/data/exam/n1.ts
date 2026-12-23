@@ -33,14 +33,14 @@ export const N1_EXAM: ExamQuestion[] = [
     id: 'n1-exam-05',
     type: 'context',
     sentence: '容疑者は 取り調べで 一貫して（　）を 続けた。',
-    options: ['黙秘', '隠蔽', '偽装', '示唆'],
+    options: ['黙秘', '摘発', '勧誘', '示唆'],
     explanation: '在偵訊中一直不說話，是「黙秘（保持緘默）」。',
   },
   {
     id: 'n1-exam-06',
     type: 'context',
     sentence: '完璧に 見えた アリバイにも、わずかな（　）が 見え始めた。',
-    options: ['綻び', '痕跡', '盲点', '執念'],
+    options: ['綻び', '恩恵', '余韻', '執念'],
     explanation: '看似完美的不在場證明開始出現「破綻（綻び）」。',
   },
   {

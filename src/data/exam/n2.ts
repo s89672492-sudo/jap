@@ -33,7 +33,7 @@ export const N2_EXAM: ExamQuestion[] = [
     id: 'n2-exam-05',
     type: 'context',
     sentence: '残された わずかな（　）から、犯人を 突き止めた。',
-    options: ['手がかり', '見通し', '心当たり', '言いがかり'],
+    options: ['手がかり', '見通し', '手違い', '言いがかり'],
     explanation: '「手がかり」是線索。從線索查出犯人。',
   },
   {
@@ -70,9 +70,9 @@ export const N2_EXAM: ExamQuestion[] = [
     id: 'n2-exam-10',
     type: 'grammar',
     sentence: 'あの 名探偵（　）、この なぞが 解けない はずが ない。',
-    options: ['のことだから', 'にしたら', 'をめぐって', 'に際して'],
+    options: ['のことだから', 'に対して', 'をめぐって', 'に際して'],
     explanation:
-      '「〜のことだから」表示「因為是〜（依其個性、能力推斷）」。「にしたら」表站在某人立場，「をめぐって」表圍繞。',
+      '「〜のことだから」表示「因為是〜（依其個性、能力推斷）」。「に対して」表對象，「をめぐって」表圍繞。',
   },
   {
     id: 'n2-exam-11',
@@ -193,7 +193,7 @@ export const N2_EXAM: ExamQuestion[] = [
     id: 'n2-exam-27',
     type: 'context',
     sentence: '彼の 証言には（　）点が 多い。',
-    options: ['不審な', '冷静な', '慎重な', '親切な'],
+    options: ['不審な', '身近な', '盛んな', '親切な'],
     explanation: '證詞裡有很多「可疑的（不審な）」地方。',
   },
   {

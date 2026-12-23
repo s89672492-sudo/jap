@@ -275,7 +275,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '実話に基づいて',
     },
     tip: '以資料、事實、規定為根據或基礎；與「をもとに」相近，但更偏書面。',
-    quiz: { blank: 'に基づいて', distractors: ['に反して', 'に先立って', 'にこたえて'] },
+    quiz: { blank: 'に基づいて', distractors: ['に応じて', 'に先立って', 'にこたえて'] },
   },
   {
     id: 'n2-g22',
@@ -599,7 +599,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '要望にこたえて',
     },
     tip: '回應期待、要求、聲援而行動，前接「要望・期待・声援」等名詞。',
-    quiz: { blank: 'にこたえて', distractors: ['に反して', 'に代わって', 'に限って'] },
+    quiz: { blank: 'にこたえて', distractors: ['にしては', 'に代わって', 'に限って'] },
   },
   {
     id: 'n2-g47',
@@ -1555,7 +1555,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '身内となると',
     },
     tip: '表示「如果真是那樣（的情況）」，後項多為說話者的判斷或態度轉變，與「となれば」「となったら」相近。',
-    quiz: { blank: 'となると', distractors: ['ときたら', 'にしては', 'とともに'] },
+    quiz: { blank: 'となると', distractors: ['のくせに', 'にしては', 'とともに'] },
   },
   {
     id: 'n2-g119',
@@ -2106,7 +2106,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '試すまでだ',
     },
     tip: '「辭書形＋までだ」表示大不了就這麼做；「た形＋までだ」表示只是〜而已，兩用法常被考。',
-    quiz: { blank: 'までだ', distractors: ['ばかりだ', 'わけがない', 'どころではない'] },
+    quiz: { blank: 'までだ', distractors: ['あまりだ', 'わけがない', 'どころではない'] },
   },
   {
     id: 'n2-g161',
@@ -2278,7 +2278,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '警察はもとより',
     },
     tip: '前項為理所當然者，後項常用「も」。比「はもちろん」更正式。',
-    quiz: { blank: 'はもとより', distractors: ['はともかく', 'にかわって', 'に反して'] },
+    quiz: { blank: 'はもとより', distractors: ['をめぐって', 'にとって', 'に反して'] },
   },
   {
     id: 'n2-g174',

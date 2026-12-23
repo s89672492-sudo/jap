@@ -1571,7 +1571,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: 'コーヒーでも',
     },
     tip: '名詞＋でも用於舉例、委婉提議或邀約（〜でも飲みませんか），並非「即使」。',
-    quiz: { blank: 'でも', distractors: ['こそ', 'しか', 'さえ'] },
+    quiz: { blank: 'でも', distractors: ['こそ', 'ほど', 'さえ'] },
   },
   {
     id: 'n3-g122',
@@ -1840,7 +1840,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '出さなくちゃ',
     },
     tip: '「なくちゃ」＝「なくては」的縮約，後省略「いけない」，與「なきゃ」意思相同。',
-    quiz: { blank: 'なくちゃ', distractors: ['ないで', 'なくて', 'ず'] },
+    quiz: { blank: 'なくちゃ', distractors: ['ないまま', 'なくて', 'ず'] },
   },
   {
     id: 'n3-g143',
@@ -2205,7 +2205,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '〜慣了；習慣〜',
     example: { ja: '履き慣れた靴で出かける。', zh: '穿著穿慣的鞋出門。', highlight: '履き慣れた' },
     tip: '「〜慣れる」表做習慣了，常以「〜慣れた＋名詞」修飾（使い慣れた、住み慣れた）。',
-    quiz: { blank: '慣れた', distractors: ['忘れた', 'かけた', '切った'] },
+    quiz: { blank: '慣れた', distractors: ['忘れた', '終わった', '切った'] },
   },
   {
     id: 'n3-g173',

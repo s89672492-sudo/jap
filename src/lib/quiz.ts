@@ -20,9 +20,45 @@ export function shuffle<T>(items: T[]): T[] {
   return result;
 }
 
+/** 把中文意思拆成一個個詞：去掉括號裡的補充說明和詞尾的「的、地」 */
+function meaningParts(meaning: string): string[] {
+  return meaning
+    .replace(/（[^（）]*）|\([^()]*\)/g, '')
+    .split(/[；;、，,／/]/)
+    .map((part) => part.replace(/[\s〜～…]/g, '').replace(/(.)[的地]$/, '$1'))
+    .filter(Boolean);
+}
+
+/** 兩個意思有沒有重疊（例如「準備」和「預備、準備好」），重疊的話不能同時當選項 */
+export function meaningsOverlap(a: string, b: string): boolean {
+  const others = meaningParts(b);
+  return meaningParts(a).some((x) =>
+    others.some(
+      (y) => x === y || (x.length >= 2 && y.includes(x)) || (y.length >= 2 && x.includes(y)),
+    ),
+  );
+}
+
+/** 標成近義詞的兩個字不能同時當選項（反義詞可以，是很好的干擾選項） */
+function areSynonyms(a: VocabWord, b: VocabWord): boolean {
+  const links = (from: VocabWord, to: VocabWord) =>
+    from.related?.some((r) => r.kind === 'synonym' && r.word === to.word) ?? false;
+  return links(a, b) || links(b, a);
+}
+
+/** 依序挑出三個不重複、通過檢查的選項 */
+function pickThree(values: Iterable<string>, isAllowed: (value: string) => boolean): string[] {
+  const picked = new Set<string>();
+  for (const value of values) {
+    if (picked.size === 3) break;
+    if (!picked.has(value) && isAllowed(value)) picked.add(value);
+  }
+  return [...picked];
+}
+
 /**
  * 從同一個等級的單字出一輪題目：看日文選中文。
- * 錯誤選項取自同等級的其他單字，且不會和正確答案重複。
+ * 錯誤選項取自同等級的其他單字；近義詞、意思和正確答案重疊的都不放，確保只有一個正解。
  */
 export function buildRound(
   words: VocabWord[],
@@ -33,9 +69,13 @@ export function buildRound(
   const targets = shuffle(candidates).slice(0, Math.min(count, candidates.length));
 
   return targets.map((word) => {
-    const distractors = shuffle(
-      [...new Set(words.map((w) => w.meaning))].filter((meaning) => meaning !== word.meaning),
-    ).slice(0, 3);
+    // 同一個寫法的其他意思也算正解，一起排除
+    const sameWord = words.filter((w) => w.word === word.word).map((w) => w.meaning);
+    const others = shuffle(words).filter((w) => !areSynonyms(w, word));
+    const distractors = pickThree(
+      others.map((w) => w.meaning),
+      (meaning) => ![word.meaning, ...sameWord].some((right) => meaningsOverlap(right, meaning)),
+    );
 
     return { word, options: shuffle([word.meaning, ...distractors]) };
   });
@@ -68,7 +108,7 @@ export type ListeningQuestion = {
   options: string[];
 };
 
-/** 聽力測驗：聽日文發音，從同等級的四個單字中選出聽到的那一個 */
+/** 聽力測驗：聽日文發音，從同等級的四個單字中選出聽到的那一個（不放同音字，例如 橋／箸） */
 export function buildListeningRound(
   words: VocabWord[],
   count = QUESTIONS_PER_ROUND,
@@ -78,9 +118,11 @@ export function buildListeningRound(
   const targets = shuffle(candidates).slice(0, Math.min(count, candidates.length));
 
   return targets.map((word) => {
-    const distractors = shuffle(
-      [...new Set(words.map((w) => w.word))].filter((w) => w !== word.word),
-    ).slice(0, 3);
+    const homophones = new Set(words.filter((w) => w.reading === word.reading).map((w) => w.word));
+    const distractors = pickThree(
+      shuffle(words).map((w) => w.word),
+      (option) => option !== word.word && !homophones.has(option),
+    );
 
     return { word, options: shuffle([word.word, ...distractors]) };
   });
@@ -97,7 +139,7 @@ export const HAS_KANJI = /[一-鿿々]/;
 
 /**
  * 漢字讀音測驗：看漢字選假名讀音。
- * 錯誤選項優先選長度相近的讀音，避免一眼就看出答案。
+ * 錯誤選項優先選長度相近的讀音，避免一眼就看出答案；同一個寫法的其他讀音（例如 日本）不放。
  */
 export function buildReadingRound(
   words: VocabWord[],
@@ -111,7 +153,8 @@ export function buildReadingRound(
   const targets = shuffle(pool).slice(0, Math.min(count, pool.length));
 
   return targets.map((word) => {
-    const others = shuffle(readings.filter((reading) => reading !== word.reading));
+    const valid = new Set(words.filter((w) => w.word === word.word).map((w) => w.reading));
+    const others = shuffle(readings.filter((r) => r !== word.reading && !valid.has(r)));
     const similar = others.filter((reading) => Math.abs(reading.length - word.reading.length) <= 1);
     const distractors = [...similar, ...others.filter((r) => !similar.includes(r))].slice(0, 3);
 

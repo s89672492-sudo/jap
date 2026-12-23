@@ -12,14 +12,13 @@ export const REJECTED_GENERATED: ReadonlySet<string> = new Set([
   'gen-gr-n5-g05',
   'gen-gr-n5-g72',
   'gen-gr-n5-g25',
-  'gen-gr-n5-g107',
-  'gen-gr-n4-g93',
   'gen-gr-n4-g02',
   'gen-gr-n4-g11',
   'gen-gr-n5-g64',
   'gen-gr-n5-g94',
   'gen-gr-n4-g145',
-  'gen-gr-n4-g75', // 文脈規定：其他選項放進去也說得通（第 3～5 回檢查時排除）
+  'gen-gr-n4-g75',
+  // 文脈規定：其他選項放進去也說得通（第 3～5 回檢查時排除）
   'gen-cx-n5-036', // （新しい／軽い／青い）くつ
   'gen-cx-n5-305', // （昼ご飯／お姉さん）は弁当です
   'gen-cx-n5-641', // 駅は（どっち／あれ／そちら）ですか
@@ -341,9 +340,6 @@ export const REJECTED_GENERATED: ReadonlySet<string> = new Set([
   'gen-cx-n4-1389',
   'gen-cx-n4-1392',
   'gen-cx-n4-1414',
-  'gen-gr-n5-g26',
-  'gen-gr-n5-g105',
-  'gen-gr-n5-g108',
 
   // N5 漢字讀音：錯誤選項剛好是同一個字的另一種正確讀音（用 JMdict 核對）（6 題）
   'gen-kr-n5-190', // ［女］の店員さんに聞きました。（おんな／おうんな／おな／おうな）
@@ -800,6 +796,27 @@ export const REJECTED_GENERATED: ReadonlySet<string> = new Set([
   'gen-or-n4-1492',
   'gen-cx-n3-1141',
   'gen-cx-n2-2148',
+  // 2026-12 第二輪逐題檢查（固定考卷裡的同一題已換掉說得通的選項）
+  'gen-cx-n5-702',
+  'gen-cx-n5-896',
+  'gen-cx-n4-776',
+  'gen-cx-n4-773',
+  'gen-cx-n4-1394',
+  'gen-cx-n4-734',
+  'gen-cx-n4-1325',
+  'gen-cx-n2-2125',
+  'gen-cx-n2-2135',
+  'gen-cx-n2-769',
+  'gen-cx-n2-1332',
+  'gen-cx-n2-2342',
+  'gen-cx-n1-1187',
+  'gen-cx-n1-1318',
+  'gen-cx-n1-024',
+  'gen-cx-n1-1978',
+  'gen-cx-n1-1924',
+  'gen-cx-n1-1281',
+  'gen-cx-n1-413',
+  'gen-cx-n1-222',
 ]);
 
 /** 這一題是不是人工檢查後排除的自動出題 */
