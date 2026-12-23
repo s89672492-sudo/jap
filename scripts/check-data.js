@@ -489,7 +489,7 @@ const articleIds = new Map();
 const READING_LENGTH = {
   n5: { easy: [70, 135], normal: [125, 210], hard: [200, 330] },
   n4: { easy: [110, 215], normal: [205, 350], hard: [340, 560] },
-  n3: { easy: [160, 280], normal: [280, 465], hard: [455, 700] },
+  n3: { easy: [140, 280], normal: [260, 465], hard: [425, 700] },
   n2: { easy: [200, 350], normal: [380, 605], hard: [600, 920] },
   n1: { easy: [230, 390], normal: [450, 720], hard: [750, 1150] },
 };
