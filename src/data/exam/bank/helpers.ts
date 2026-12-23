@@ -10,6 +10,55 @@ export type Four = [string, string, string, string];
 export type Three = [string, string, string];
 type Difficulty = 1 | 2 | 3;
 
+/** 漢字讀法、表記、文脈規定（實戰難度題用） */
+export function vocab(
+  id: string,
+  type: 'kanji-reading' | 'orthography' | 'context',
+  difficulty: Difficulty,
+  sentence: string,
+  options: Four,
+  explanation: string,
+  translation: string,
+  optionNotes: Four,
+): ExamQuestion {
+  return {
+    ...BASE,
+    id,
+    type,
+    subcategory: type,
+    difficulty,
+    sentence,
+    options,
+    explanation,
+    translation,
+    optionNotes,
+  };
+}
+
+/** 文法形式的判斷（實戰難度題用） */
+export function grammarForm(
+  id: string,
+  difficulty: Difficulty,
+  sentence: string,
+  options: Four,
+  explanation: string,
+  translation: string,
+  optionNotes: Four,
+): ExamQuestion {
+  return {
+    ...BASE,
+    id,
+    type: 'grammar',
+    subcategory: 'grammar-form',
+    difficulty,
+    sentence,
+    options,
+    explanation,
+    translation,
+    optionNotes,
+  };
+}
+
 /** 用法：題目是一個詞，選出用法正確的句子 */
 export function usage(
   id: string,
