@@ -11,7 +11,8 @@ export type WordClass =
   | 'na-adjective'
   | 'taru-adjective'
   | 'prenominal'
-  | 'adverb';
+  | 'adverb'
+  | 'conjunction';
 
 export const WORD_CLASS_LABELS: Record<WordClass, string> = {
   noun: '名詞',
@@ -21,16 +22,26 @@ export const WORD_CLASS_LABELS: Record<WordClass, string> = {
   'taru-adjective': 'タル形容詞',
   prenominal: '連體詞',
   adverb: '副詞',
+  conjunction: '接續詞',
 };
 
 /** 結尾是「い」但是な形容詞的字（きれいな、嫌いな、幸いな） */
 const NA_ENDING_IN_I = new Set(['きれい', '綺麗', '嫌い', '大嫌い', '負けず嫌い', '幸い']);
 /** 只能放在名詞前面的字（大きな箱，不能說「大きだ」） */
-const PRENOMINAL = new Set(['大きな', '小さな', '決まりきった']);
+const PRENOMINAL = new Set([
+  ...['大きな', '小さな', 'いろんな', '決まりきった'],
+  ...['この', 'その', 'あの', 'どの', 'こんな', 'そんな', 'あんな', 'どんな'],
+]);
+/** 接續詞（單字資料裡歸在副詞） */
+const CONJUNCTIONS = new Set([
+  ...['そして', 'しかし', 'でも', 'それでは', 'それから'],
+  ...['それで', 'だから', 'すると', 'けれども'],
+]);
 /** 用「〜と」「〜とした」的字（漠然とした不安） */
 const TARU = new Set(['漠然', '歴然', '平然']);
 
 export function wordClass(word: Pick<VocabWord, 'word' | 'pos'>): WordClass {
+  if (word.pos === 'adverb' && CONJUNCTIONS.has(word.word)) return 'conjunction';
   if (word.pos !== 'adjective') return word.pos;
   if (PRENOMINAL.has(word.word)) return 'prenominal';
   if (TARU.has(word.word)) return 'taru-adjective';

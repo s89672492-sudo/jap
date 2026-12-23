@@ -11,6 +11,7 @@ const ok = (name, value) => (results[name] = Boolean(value));
 
 const { wordClass, matchesPosFilter } = loadModule('data/vocab/word-class');
 const adj = (word) => ({ word, pos: 'adjective' });
+const { levelOfItemId } = loadModule('data/vocab/moved');
 
 ok(
   'iAdjective',
@@ -27,6 +28,22 @@ ok(
 ok(
   'prenominal',
   wordClass(adj('大きな')) === 'prenominal' && wordClass(adj('小さな')) === 'prenominal',
+);
+ok(
+  'conjunction',
+  wordClass({ word: 'しかし', pos: 'adverb' }) === 'conjunction' &&
+    wordClass({ word: 'とても', pos: 'adverb' }) === 'adverb' &&
+    matchesPosFilter({ word: 'しかし', pos: 'adverb' }, 'adverb'),
+);
+// 改放等級的字：id 不變，等級用新的（n3-240「最後」現在是 N4）；其他 id 照開頭判斷
+ok(
+  'movedLevel',
+  levelOfItemId('n3-240') === 'N4' &&
+    levelOfItemId('gen-kr-n3-240') === 'N4' &&
+    levelOfItemId('n3-001') === 'N3' &&
+    levelOfItemId('n4-g12') === 'N4' &&
+    levelOfItemId('n3-exam-01') === 'N3' &&
+    levelOfItemId('abc') === null,
 );
 ok('taru', wordClass(adj('漠然')) === 'taru-adjective');
 ok(

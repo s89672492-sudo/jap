@@ -2,6 +2,7 @@ import type { ExamQuestion, ExamQuestionType } from '@/data/exam';
 import type { GrammarPoint } from '@/data/grammar';
 import { getAllLevels, type AllLevelData } from '@/data/level-data';
 import { JLPT_LEVELS, type JlptLevel, type VocabWord } from '@/data/vocab';
+import { levelOfItemId } from '@/data/vocab/moved';
 import { REAL_WORDS } from '@/data/exam/real-words';
 import { isRejectedGenerated } from '@/data/exam/rejected-generated';
 import { lookupFurigana, parseRuby, splitsRuby, type RubySegment } from '@/lib/furigana';
@@ -193,6 +194,36 @@ type Indexes = {
 
 let indexes: Indexes | null = null;
 
+/**
+ * 錯誤選項只從這個範圍的單字挑（各等級最後一個單字的編號）。
+ * 自動出的題目都逐題檢查過，之後新增單字、改放等級，檢查過的題目才不會跟著變。
+ */
+const CHECKED_UP_TO: Record<JlptLevel, number> = {
+  N5: 975,
+  N4: 1476,
+  N3: 2459,
+  N2: 2363,
+  N1: 2345,
+};
+
+const checkedWords = new Map<string, VocabWord[]>();
+
+/** id 是這個等級、而且在檢查範圍內的單字，照編號排（和現在放在哪個等級無關） */
+function getCheckedWords(level: JlptLevel): VocabWord[] {
+  const saved = checkedWords.get(level);
+  if (saved) return saved;
+  const words = data()
+    .words.filter((word) => word.id.startsWith(`${level.toLowerCase()}-`))
+    .filter((word) => numberOf(word) <= CHECKED_UP_TO[level])
+    .sort((a, b) => numberOf(a) - numberOf(b));
+  checkedWords.set(level, words);
+  return words;
+}
+
+const numberOf = (word: VocabWord) => Number(word.id.slice(3));
+const originalLevelOf = (word: VocabWord) => word.id.slice(0, 2).toUpperCase() as JlptLevel;
+const isChecked = (word: VocabWord) => numberOf(word) <= CHECKED_UP_TO[originalLevelOf(word)];
+
 function addTo<K, V>(map: Map<K, Set<V>>, key: K, value: V) {
   const set = map.get(key);
   if (set) set.add(value);
@@ -208,9 +239,9 @@ function getIndexes(): Indexes {
     kanjiReadings: new Map(),
     kanjiByReading: new Map(),
   };
+  for (const word of data().words) built.byId.set(word.id, word);
   for (const level of JLPT_LEVELS) {
-    for (const word of data().byLevel[level].words) {
-      built.byId.set(word.id, word);
+    for (const word of getCheckedWords(level)) {
       built.writings.add(word.word);
       addTo(built.readingsOf, word.word, word.reading);
       // 一個漢字加送假名的單字（追う／おう）也能知道漢字讀音
@@ -412,12 +443,10 @@ function addToList<K, V>(map: Map<K, V[]>, key: K, value: V) {
 
 // ── 文脈語彙：同等級、同詞性的單字當錯誤選項 ──
 
-function contextDistractors(
-  located: Located,
-  level: JlptLevel,
-  random: () => number,
-): VocabWord[] | null {
+function contextDistractors(located: Located, random: () => number): VocabWord[] | null {
   const { word, plain } = located;
+  // 之後新增的單字還沒有逐題檢查，不出文脈題
+  if (!isChecked(word)) return null;
   // 副詞常常換一個也說得通（確かに難しい／実際に難しい），不出文脈題
   if (word.pos === 'adverb') return null;
   const script = scriptOf(word.word);
@@ -431,7 +460,7 @@ function contextDistractors(
     if (word.pos === 'verb' || word.pos === 'adjective') return other.word.slice(-1) === ending;
     return true;
   };
-  const pool = data().byLevel[level].words.filter(sameShape);
+  const pool = getCheckedWords(originalLevelOf(word)).filter(sameShape);
   if (pool.length < 3) return null;
   const picked: VocabWord[] = [];
   for (const other of seededShuffle(pool, random)) {
@@ -444,20 +473,11 @@ function contextDistractors(
 
 // ── 出題 ──
 
-function levelOfId(id: string): JlptLevel | null {
-  const match = /(n[1-5])-/.exec(id);
-  return match ? (match[1].toUpperCase() as JlptLevel) : null;
-}
-
 function exampleNote(word: VocabWord) {
   return word.example ? `\n例句：${word.example.zh}` : '';
 }
 
-function buildVocabQuestion(
-  type: GeneratedType,
-  word: VocabWord,
-  level: JlptLevel,
-): ExamQuestion | null {
+function buildVocabQuestion(type: GeneratedType, word: VocabWord): ExamQuestion | null {
   if (!word.example || word.word.length < 1) return null;
   const located = locate(word);
   if (!located) return null;
@@ -499,7 +519,7 @@ function buildVocabQuestion(
   }
 
   if (type === 'context') {
-    const others = contextDistractors(located, level, random);
+    const others = contextDistractors(located, random);
     if (!others) return null;
     const { sentence, furigana } = replaceSpan(located, '（　）');
     const meanings = others.map((o) => `${o.word}（${o.meaning}）`).join('、');
@@ -555,7 +575,7 @@ export function getGeneratedQuestion(id: string): ExamQuestion | null {
       question = point ? buildGrammarQuestion(point) : null;
     } else {
       const word = getIndexes().byId.get(sourceId);
-      question = word ? buildVocabQuestion(type, word, level) : null;
+      question = word ? buildVocabQuestion(type, word) : null;
     }
   }
   cache.set(id, question);
@@ -595,6 +615,6 @@ export function generatedCandidateIds(level: JlptLevel, type: GeneratedType): st
 /** 自動出的題目 id 屬於哪個等級、哪種題型 */
 export function parseGeneratedId(id: string): { level: JlptLevel; type: GeneratedType } | null {
   const type = GENERATED_TYPES.find((t) => id.startsWith(PREFIX[t]));
-  const level = levelOfId(id);
+  const level = levelOfItemId(id);
   return type && level ? { level, type } : null;
 }

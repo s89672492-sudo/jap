@@ -104,4 +104,8 @@ export const N5_FREQUENCY: Record<string, ExamFrequencyTag> = {
   'n5-972': ['mid', 'N2'],
   'n5-973': ['mid', 'N2'],
   'n5-974': ['mid', 'N3'],
+  'n3-1142': ['mid', 'N3'],
+  'n3-1221': ['low', 'N3'],
+  'n3-1209': ['high', 'N3'],
+  'n3-1319': ['high', 'N3'],
 };

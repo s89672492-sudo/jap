@@ -2,23 +2,12 @@ import type { WordRelation } from '../types';
 
 /** N3 單字的同義詞、反義詞（由 scripts/build-word-relations.js 產生，不要手動修改） */
 export const N3_RELATED: Record<string, WordRelation[]> = {
-  'n3-018': [{ kind: 'antonym', id: 'n3-019', word: '結果', reading: 'けっか', meaning: '結果' }],
   'n3-019': [{ kind: 'antonym', id: 'n3-018', word: '原因', reading: 'げんいん', meaning: '原因' }],
   'n3-022': [
     { kind: 'synonym', id: 'n4-023', word: '調べる', reading: 'しらべる', meaning: '調查' },
   ],
   'n3-023': [
     { kind: 'synonym', id: 'n4-025', word: '見つける', reading: 'みつける', meaning: '找到' },
-  ],
-  'n3-029': [
-    { kind: 'antonym', id: 'n4-042', word: '安全', reading: 'あんぜん', meaning: '安全' },
-    { kind: 'synonym', id: 'n4-036', word: '危ない', reading: 'あぶない', meaning: '危險的' },
-  ],
-  'n3-036': [
-    { kind: 'synonym', id: 'n3-142', word: '確実', reading: 'かくじつ', meaning: '可靠、肯定' },
-  ],
-  'n3-037': [
-    { kind: 'synonym', id: 'n2-072', word: '恐ろしい', reading: 'おそろしい', meaning: '恐怖的' },
   ],
   'n3-038': [{ kind: 'antonym', id: 'n3-079', word: '鈍い', reading: 'にぶい', meaning: '遲鈍的' }],
   'n3-044': [
@@ -46,26 +35,17 @@ export const N3_RELATED: Record<string, WordRelation[]> = {
   'n3-067': [
     { kind: 'synonym', id: 'n4-094', word: 'はっきり', reading: 'はっきり', meaning: '清楚地' },
   ],
-  'n3-078': [
-    { kind: 'antonym', id: 'n4-422', word: '厚い', reading: 'あつい', meaning: '厚的' },
-    { kind: 'antonym', id: 'n3-493', word: '濃い', reading: 'こい', meaning: '濃的' },
-  ],
   'n3-079': [
     { kind: 'antonym', id: 'n3-038', word: '鋭い', reading: 'するどい', meaning: '敏銳的' },
   ],
   'n3-080': [{ kind: 'antonym', id: 'n2-418', word: '愚か', reading: 'おろか', meaning: '愚蠢' }],
   'n3-087': [{ kind: 'synonym', id: 'n4-444', word: '突然', reading: 'とつぜん', meaning: '忽然' }],
   'n3-100': [{ kind: 'synonym', id: 'n5-093', word: 'また', reading: 'また', meaning: '又、再' }],
-  'n3-101': [
-    { kind: 'synonym', id: 'n4-1320', word: 'チャンス', reading: 'チャンス', meaning: '機會' },
-  ],
   'n3-106': [{ kind: 'synonym', id: 'n3-264', word: '手段', reading: 'しゅだん', meaning: '手段' }],
   'n3-135': [
     { kind: 'antonym', id: 'n2-1123', word: '不正確', reading: 'ふせいかく', meaning: '不正確' },
   ],
   'n3-136': [{ kind: 'antonym', id: 'n4-040', word: '複雑', reading: 'ふくざつ', meaning: '複雜' }],
-  'n3-138': [{ kind: 'antonym', id: 'n3-139', word: '太い', reading: 'ふとい', meaning: '粗的' }],
-  'n3-139': [{ kind: 'antonym', id: 'n3-138', word: '細い', reading: 'ほそい', meaning: '細的' }],
   'n3-142': [{ kind: 'synonym', id: 'n3-036', word: '確か', reading: 'たしか', meaning: '確實' }],
   'n3-183': [{ kind: 'synonym', id: 'n4-689', word: '値段', reading: 'ねだん', meaning: '價錢' }],
   'n3-188': [{ kind: 'antonym', id: 'n3-347', word: '未来', reading: 'みらい', meaning: '未來' }],
@@ -91,13 +71,7 @@ export const N3_RELATED: Record<string, WordRelation[]> = {
       meaning: '不及格、落榜',
     },
   ],
-  'n3-239': [
-    { kind: 'antonym', id: 'n3-240', word: '最後', reading: 'さいご', meaning: '最後、結尾' },
-    { kind: 'synonym', id: 'n5-688', word: '初め', reading: 'はじめ', meaning: '開頭、起初' },
-  ],
-  'n3-240': [{ kind: 'antonym', id: 'n3-239', word: '最初', reading: 'さいしょ', meaning: '最初' }],
   'n3-248': [{ kind: 'antonym', id: 'n3-249', word: '反対', reading: 'はんたい', meaning: '反對' }],
-  'n3-249': [{ kind: 'antonym', id: 'n3-248', word: '賛成', reading: 'さんせい', meaning: '贊成' }],
   'n3-264': [{ kind: 'synonym', id: 'n3-106', word: '方法', reading: 'ほうほう', meaning: '方法' }],
   'n3-269': [
     { kind: 'synonym', id: 'n4-213', word: '品物', reading: 'しなもの', meaning: '物品、商品' },
@@ -135,7 +109,6 @@ export const N3_RELATED: Record<string, WordRelation[]> = {
     { kind: 'antonym', id: 'n3-066', word: '隠れる', reading: 'かくれる', meaning: '躲藏' },
     { kind: 'antonym', id: 'n4-976', word: '消える', reading: 'きえる', meaning: '消失、熄滅' },
   ],
-  'n3-376': [{ kind: 'antonym', id: 'n5-381', word: '死ぬ', reading: 'しぬ', meaning: '死' }],
   'n3-377': [{ kind: 'antonym', id: 'n3-062', word: '沈む', reading: 'しずむ', meaning: '下沉' }],
   'n3-378': [{ kind: 'antonym', id: 'n4-122', word: '送る', reading: 'おくる', meaning: '寄送' }],
   'n3-396': [
@@ -154,9 +127,6 @@ export const N3_RELATED: Record<string, WordRelation[]> = {
   ],
   'n3-459': [
     { kind: 'antonym', id: 'n4-980', word: '増やす', reading: 'ふやす', meaning: '增加（他）' },
-  ],
-  'n3-473': [
-    { kind: 'antonym', id: 'n4-069', word: '柔らかい', reading: 'やわらかい', meaning: '柔軟的' },
   ],
   'n3-483': [{ kind: 'antonym', id: 'n5-221', word: '病気', reading: 'びょうき', meaning: '病' }],
   'n3-485': [
@@ -212,9 +182,6 @@ export const N3_RELATED: Record<string, WordRelation[]> = {
   'n3-1194': [{ kind: 'antonym', id: 'n3-062', word: '沈む', reading: 'しずむ', meaning: '下沉' }],
   'n3-1207': [
     { kind: 'antonym', id: 'n4-976', word: '消える', reading: 'きえる', meaning: '消失、熄滅' },
-  ],
-  'n3-1237': [
-    { kind: 'antonym', id: 'n3-052', word: '預ける', reading: 'あずける', meaning: '寄放' },
   ],
   'n3-1305': [
     { kind: 'antonym', id: 'n3-050', word: '失う', reading: 'うしなう', meaning: '失去' },

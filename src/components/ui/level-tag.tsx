@@ -2,10 +2,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { levelOfItemId } from '@/data/vocab/moved';
 import { useTheme } from '@/hooks/use-theme';
 
 type LevelTagProps = {
-  /** 單字或文法的 id，開頭就是等級（例如 n3-120、n2-g15） */
+  /** 單字或文法的 id，從 id 看得出等級（例如 n3-120、n2-g15） */
   id: string;
 };
 
@@ -16,7 +17,7 @@ export function LevelTag({ id }: LevelTagProps) {
   return (
     <View style={[styles.tag, { backgroundColor: theme.primary }]}>
       <ThemedText type="small" style={[styles.text, { color: theme.onPrimary }]}>
-        {id.slice(0, 2).toUpperCase()}
+        {levelOfItemId(id)}
       </ThemedText>
     </View>
   );

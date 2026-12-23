@@ -4,6 +4,13 @@ import type { WordRelation } from '../types';
 export const N4_RELATED: Record<string, WordRelation[]> = {
   'n4-002': [
     { kind: 'synonym', id: 'n4-314', word: '用意', reading: 'ようい', meaning: '預備、準備好' },
+    {
+      kind: 'synonym',
+      id: 'n4-1500',
+      word: '支度',
+      reading: 'したく',
+      meaning: '（出門、吃飯的）準備',
+    },
   ],
   'n4-005': [{ kind: 'antonym', id: 'n3-396', word: '配る', reading: 'くばる', meaning: '分發' }],
   'n4-006': [{ kind: 'synonym', id: 'n3-722', word: '決定', reading: 'けってい', meaning: '決定' }],
@@ -117,6 +124,16 @@ export const N4_RELATED: Record<string, WordRelation[]> = {
   'n4-144': [{ kind: 'antonym', id: 'n5-079', word: '便利', reading: 'べんり', meaning: '方便' }],
   'n4-148': [{ kind: 'synonym', id: 'n5-083', word: 'とても', reading: 'とても', meaning: '非常' }],
   'n4-150': [{ kind: 'synonym', id: 'n1-432', word: '仮に', reading: 'かりに', meaning: '假如' }],
+  'n4-161': [{ kind: 'antonym', id: 'n4-1512', word: '子', reading: 'こ', meaning: '孩子' }],
+  'n4-194': [
+    {
+      kind: 'synonym',
+      id: 'n4-1514',
+      word: '高等学校',
+      reading: 'こうとうがっこう',
+      meaning: '高中（正式名稱）',
+    },
+  ],
   'n4-195': [
     { kind: 'antonym', id: 'n4-196', word: '先輩', reading: 'せんぱい', meaning: '學長姐、前輩' },
   ],
@@ -142,13 +159,40 @@ export const N4_RELATED: Record<string, WordRelation[]> = {
   'n4-246': [{ kind: 'antonym', id: 'n4-245', word: '退院', reading: 'たいいん', meaning: '出院' }],
   'n4-252': [{ kind: 'antonym', id: 'n4-253', word: '冷房', reading: 'れいぼう', meaning: '冷氣' }],
   'n4-253': [{ kind: 'antonym', id: 'n4-252', word: '暖房', reading: 'だんぼう', meaning: '暖氣' }],
-  'n4-260': [{ kind: 'antonym', id: 'n4-261', word: '夫', reading: 'おっと', meaning: '丈夫' }],
+  'n4-260': [
+    { kind: 'antonym', id: 'n4-261', word: '夫', reading: 'おっと', meaning: '丈夫' },
+    {
+      kind: 'synonym',
+      id: 'n4-1489',
+      word: '家内',
+      reading: 'かない',
+      meaning: '（我的）太太、內人',
+    },
+  ],
   'n4-261': [{ kind: 'antonym', id: 'n4-260', word: '妻', reading: 'つま', meaning: '妻子' }],
   'n4-304': [{ kind: 'antonym', id: 'n4-305', word: '娘', reading: 'むすめ', meaning: '女兒' }],
-  'n4-305': [{ kind: 'antonym', id: 'n4-304', word: '息子', reading: 'むすこ', meaning: '兒子' }],
+  'n4-305': [
+    { kind: 'antonym', id: 'n4-304', word: '息子', reading: 'むすこ', meaning: '兒子' },
+    {
+      kind: 'synonym',
+      id: 'n4-1488',
+      word: 'お嬢さん',
+      reading: 'おじょうさん',
+      meaning: '令千金、小姐',
+    },
+  ],
   'n4-310': [{ kind: 'antonym', id: 'n4-311', word: '輸入', reading: 'ゆにゅう', meaning: '進口' }],
   'n4-311': [{ kind: 'antonym', id: 'n4-310', word: '輸出', reading: 'ゆしゅつ', meaning: '出口' }],
-  'n4-314': [{ kind: 'synonym', id: 'n4-002', word: '準備', reading: 'じゅんび', meaning: '準備' }],
+  'n4-314': [
+    { kind: 'synonym', id: 'n4-002', word: '準備', reading: 'じゅんび', meaning: '準備' },
+    {
+      kind: 'synonym',
+      id: 'n4-1500',
+      word: '支度',
+      reading: 'したく',
+      meaning: '（出門、吃飯的）準備',
+    },
+  ],
   'n4-322': [{ kind: 'antonym', id: 'n4-342', word: '下がる', reading: 'さがる', meaning: '下降' }],
   'n4-329': [{ kind: 'synonym', id: 'n3-337', word: '変化', reading: 'へんか', meaning: '變化' }],
   'n4-334': [{ kind: 'antonym', id: 'n4-375', word: '濡れる', reading: 'ぬれる', meaning: '淋濕' }],
@@ -327,5 +371,76 @@ export const N4_RELATED: Record<string, WordRelation[]> = {
   ],
   'n4-1451': [
     { kind: 'antonym', id: 'n3-224', word: '現実', reading: 'げんじつ', meaning: '現實' },
+  ],
+  'n4-1477': [
+    {
+      kind: 'antonym',
+      id: 'n4-1478',
+      word: '以下',
+      reading: 'いか',
+      meaning: '以下（包含這個數）',
+    },
+  ],
+  'n4-1478': [
+    {
+      kind: 'antonym',
+      id: 'n4-1477',
+      word: '以上',
+      reading: 'いじょう',
+      meaning: '以上（包含這個數）',
+    },
+  ],
+  'n4-1483': [{ kind: 'antonym', id: 'n5-151', word: '今', reading: 'いま', meaning: '現在' }],
+  'n4-1485': [{ kind: 'antonym', id: 'n5-254', word: '近く', reading: 'ちかく', meaning: '附近' }],
+  'n4-1488': [{ kind: 'synonym', id: 'n4-305', word: '娘', reading: 'むすめ', meaning: '女兒' }],
+  'n4-1489': [{ kind: 'synonym', id: 'n4-260', word: '妻', reading: 'つま', meaning: '妻子' }],
+  'n4-1494': [
+    { kind: 'synonym', id: 'n3-240', word: '最後', reading: 'さいご', meaning: '最後、結尾' },
+  ],
+  'n4-1500': [
+    { kind: 'synonym', id: 'n4-314', word: '用意', reading: 'ようい', meaning: '預備、準備好' },
+    { kind: 'synonym', id: 'n4-002', word: '準備', reading: 'じゅんび', meaning: '準備' },
+  ],
+  'n4-1512': [{ kind: 'antonym', id: 'n4-161', word: '親', reading: 'おや', meaning: '父母親' }],
+  'n4-1513': [
+    { kind: 'synonym', id: 'n3-153', word: '赤ちゃん', reading: 'あかちゃん', meaning: '嬰兒' },
+  ],
+  'n4-1514': [
+    { kind: 'synonym', id: 'n4-194', word: '高校', reading: 'こうこう', meaning: '高中' },
+  ],
+  'n4-1524': [{ kind: 'synonym', id: 'n5-062', word: '知る', reading: 'しる', meaning: '知道' }],
+  'n3-153': [
+    { kind: 'synonym', id: 'n4-1513', word: '赤ん坊', reading: 'あかんぼう', meaning: '嬰兒' },
+  ],
+  'n3-018': [{ kind: 'antonym', id: 'n3-019', word: '結果', reading: 'けっか', meaning: '結果' }],
+  'n3-249': [{ kind: 'antonym', id: 'n3-248', word: '賛成', reading: 'さんせい', meaning: '贊成' }],
+  'n3-1237': [
+    { kind: 'antonym', id: 'n3-052', word: '預ける', reading: 'あずける', meaning: '寄放' },
+  ],
+  'n3-376': [{ kind: 'antonym', id: 'n5-381', word: '死ぬ', reading: 'しぬ', meaning: '死' }],
+  'n3-473': [
+    { kind: 'antonym', id: 'n4-069', word: '柔らかい', reading: 'やわらかい', meaning: '柔軟的' },
+  ],
+  'n3-101': [
+    { kind: 'synonym', id: 'n4-1320', word: 'チャンス', reading: 'チャンス', meaning: '機會' },
+  ],
+  'n3-029': [
+    { kind: 'antonym', id: 'n4-042', word: '安全', reading: 'あんぜん', meaning: '安全' },
+    { kind: 'synonym', id: 'n4-036', word: '危ない', reading: 'あぶない', meaning: '危險的' },
+  ],
+  'n3-037': [
+    { kind: 'synonym', id: 'n2-072', word: '恐ろしい', reading: 'おそろしい', meaning: '恐怖的' },
+  ],
+  'n3-240': [
+    { kind: 'antonym', id: 'n3-239', word: '最初', reading: 'さいしょ', meaning: '最初' },
+    { kind: 'synonym', id: 'n4-1494', word: '終わり', reading: 'おわり', meaning: '結束、最後' },
+  ],
+  'n3-239': [
+    { kind: 'antonym', id: 'n3-240', word: '最後', reading: 'さいご', meaning: '最後、結尾' },
+    { kind: 'synonym', id: 'n5-688', word: '初め', reading: 'はじめ', meaning: '開頭、起初' },
+  ],
+  'n2-367': [{ kind: 'synonym', id: 'n5-030', word: '聞く', reading: 'きく', meaning: '聽、問' }],
+  'n3-036': [
+    { kind: 'synonym', id: 'n3-142', word: '確実', reading: 'かくじつ', meaning: '可靠、肯定' },
   ],
 };

@@ -74,6 +74,7 @@ function checkOptions(where, options, count = 4) {
 
 // ── 單字與例句 ──
 const POS = new Set(['noun', 'verb', 'adjective', 'adverb']);
+const { MOVED_WORDS, levelOfItemId } = loadTs('vocab/moved.ts');
 const wordIds = new Map();
 let wordCount = 0;
 /** 各等級實際的數量（和 level-counts.ts 比對） */
@@ -85,7 +86,9 @@ for (const lv of LEVELS) {
     const where = `單字 ${w.id ?? '(沒有 id)'}`;
     wordCount++;
     if (!isText(w.id)) error(where, '缺少 id');
-    else if (!w.id.startsWith(`${lv}-`)) error(where, `id 和檔案等級（${lv}）不一致`);
+    // 改放到別的等級的字 id 不變，等級記在 vocab/moved.ts
+    else if (levelOfItemId(w.id) !== lv.toUpperCase())
+      error(where, `id 和檔案等級（${lv}）不一致（改放等級的字要記在 vocab/moved.ts）`);
     if (wordIds.has(w.id)) error(where, `id 重複（也在 ${wordIds.get(w.id)}）`);
     wordIds.set(w.id, lv);
     if (!isText(w.word)) error(where, '缺少單字');

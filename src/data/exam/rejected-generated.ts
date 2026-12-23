@@ -790,6 +790,16 @@ export const REJECTED_GENERATED: ReadonlySet<string> = new Set([
 
   // N1 表記：錯誤選項也是查得到的正確寫法或單字（用 JMdict 核對）（1 題）
   'gen-or-n1-1984', // この二つの言葉は［ごかん］が微妙に違う。（語感／越感／語間／後感）
+  // 補 N4、N5 單字時檢查：有第二個正解，或錯誤選項也說得通
+  'gen-kr-n5-991',
+  'gen-kr-n5-1005',
+  'gen-kr-n5-1013',
+  'gen-or-n5-1001',
+  'gen-kr-n4-1512',
+  'gen-or-n4-1490',
+  'gen-or-n4-1492',
+  'gen-cx-n3-1141',
+  'gen-cx-n2-2148',
 ]);
 
 /** 這一題是不是人工檢查後排除的自動出題 */
