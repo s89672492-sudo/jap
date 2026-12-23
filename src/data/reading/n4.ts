@@ -7,6 +7,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "初めての一人暮らし",
     "titleZh": "第一次一個人住",
     "topic": "生活",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "今年の春から、私は大学に通うために一人で住んでいます。前は家族と一緒に住んでいたので、料理も洗濯も母がしてくれました。でも今は、全部自分でしなければなりません。",
@@ -90,6 +91,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "父の自転車通勤",
     "titleZh": "爸爸騎腳踏車上班",
     "topic": "生活",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "私の父は、前は会社まで電車で通っていました。でも、去年の秋から自転車で通うようになりました。家から会社までは、自転車で四十分ぐらいかかります。",
@@ -173,6 +175,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "お正月のおせち料理",
     "titleZh": "新年的年菜",
     "topic": "文化",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "日本では、一月一日から三日ごろまでを「お正月」と言います。お正月には、家族が集まって、「おせち料理」という特別な料理を食べる習慣があります。",
@@ -256,6 +259,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "初めての銭湯",
     "titleZh": "第一次去澡堂",
     "topic": "文化",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "先週、日本人の友だちに誘われて、初めて銭湯に行きました。銭湯は町の中にある大きなお風呂で、お金を払えばだれでも入ることができます。",
@@ -339,6 +343,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "子ども食堂",
     "titleZh": "兒童食堂",
     "topic": "社會",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "最近、日本のあちこちで「子ども食堂」が開かれています。子ども食堂は、子どもが安く、または無料で晩ご飯を食べられる場所です。お寺や町の小さな建物などを使っているところが多いです。",
@@ -422,6 +427,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "買い物袋を持って行こう",
     "titleZh": "帶著購物袋出門吧",
     "topic": "社會",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "日本では、2020年から、店でもらうプラスチックの袋が有料になりました。それまでは、コンビニやスーパーで買い物をすると、袋を無料でもらうことができました。",
@@ -505,6 +511,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "北へ進む桜",
     "titleZh": "往北前進的櫻花",
     "topic": "自然",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "日本の春といえば、桜です。桜の花は、毎年三月ごろに南の九州のほうから咲き始めて、だんだん北のほうへ進んでいきます。五月ごろには、北海道でも桜が見られます。",
@@ -588,6 +595,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "頭のいいカラス",
     "titleZh": "聰明的烏鴉",
     "topic": "自然",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "町でよく見る黒い鳥、カラスは、とても頭がいい鳥だと言われています。ごみを出す日を覚えていて、その日の朝になると集まってくるカラスもいるそうです。",
@@ -671,6 +679,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "空はどうして青いのか",
     "titleZh": "天空為什麼是藍色的",
     "topic": "科學",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "晴れた日の空は青く、夕方の空は赤くなります。同じ空なのに、どうして色が変わるのでしょうか。",
@@ -754,6 +763,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "なくなったケーキ",
     "titleZh": "消失的蛋糕",
     "topic": "推理",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "日曜日の午後、田中さんの家で小さな事件が起きました。冷蔵庫に入れておいたいちごのケーキが、なくなってしまったのです。そのとき家にいたのは、兄の健、妹の花、そしておばあさんの三人でした。",
@@ -847,6 +857,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "雨の日の青い傘",
     "titleZh": "雨天的藍色雨傘",
     "topic": "推理",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "ある雨の日、山田先生の英語教室で、佐藤さんの新しい青い傘がなくなりました。教室の入り口の傘立てに置いておいたのに、授業が終わったときには、もうありませんでした。",
@@ -935,6 +946,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "割れた窓ガラス",
     "titleZh": "破掉的窗戶玻璃",
     "topic": "推理",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "土曜日の朝、小林さんの家の窓ガラスが割れていました。部屋の中には、野球のボールが一つ落ちていました。前の日の夜はひどい雨でしたが、夜中の十二時ごろにやんだそうです。小林さんは、近くに住む探偵の青木さんに相談しました。",
@@ -1028,6 +1040,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "初めてのアルバイト",
     "titleZh": "第一次打工",
     "topic": "生活",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "高校二年生の私は、先月から駅の前のパン屋でアルバイトをしています。週に三回、学校が終わってから、夕方五時から八時まで働いています。",
@@ -1121,6 +1134,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "七夕の願いごと",
     "titleZh": "七夕的願望",
     "topic": "文化",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "七月七日は「七夕」です。昔の話では、おりひめとひこぼしという二人が、天の川の東と西に分かれて住んでいます。二人は一年に一度、この日の夜しか会うことができないと言われています。",
@@ -1204,6 +1218,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "旅行のおみやげ",
     "titleZh": "旅行的伴手禮",
     "topic": "文化",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "日本人は旅行に行くと、家族や友だちだけでなく、会社の人にもおみやげを買って帰ることが多いです。私は日本の会社で働き始めたとき、この習慣に驚きました。",
@@ -1297,6 +1312,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "地震のときのために",
     "titleZh": "為了地震發生的時候",
     "topic": "社會",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "日本は地震が多い国です。大きな地震が起きると、電気や水道が止まって、何日も使えなくなることがあります。それで、多くの家では、ふだんから準備をしています。",
@@ -1380,6 +1396,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "日本の梅雨",
     "titleZh": "日本的梅雨",
     "topic": "自然",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "日本では、六月から七月の中ごろまで、雨の日が続きます。この季節を「梅雨」と言います。ちょうど梅の実が大きくなるころなので、この名前が付いたと言われています。",
@@ -1463,6 +1480,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "虹はどうしてできるのか",
     "titleZh": "彩虹是怎麼形成的",
     "topic": "科學",
+    "difficulty": "normal",
     "paragraphs": [
       {
         "ja": "雨がやんだあと、空に虹が出ることがあります。七つの色がきれいに並んでいて、見るとなんだかうれしい気持ちになります。虹は、どうしてできるのでしょうか。",
@@ -1556,6 +1574,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "テーブルの上の花",
     "titleZh": "桌上的花",
     "topic": "推理",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "今日は母の誕生日です。午後四時に、私は母といっしょに買い物に出かけました。そのとき、台所のテーブルの上には何もありませんでした。でも、六時に帰ってくると、テーブルの上にきれいな花が置いてありました。カードには「いつもありがとう」とだけ書いてありました。",
@@ -1649,6 +1668,7 @@ export const N4_READING: ReadingArticle[] = [
     "title": "料理クラブのクッキー",
     "titleZh": "料理社的餅乾",
     "topic": "推理",
+    "difficulty": "hard",
     "paragraphs": [
       {
         "ja": "水曜日の放課後、料理クラブの部屋からクッキーがなくなりました。部長の中村さんが昼休みに一人で焼いたチョコレートのクッキーで、明日のパーティーでみんなを驚かせるつもりでした。中村さんが三時に部屋を出て、四時に戻ると、皿の上には一枚も残っていませんでした。",

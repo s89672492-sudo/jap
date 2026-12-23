@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
 import { ExamLock } from '@/components/quiz/mock-exam/exam-lock';
-import { ArticleList } from '@/components/reading/article-list';
+import { ArticleBrowser, type DifficultyFilter } from '@/components/reading/article-browser';
 import { ArticleView } from '@/components/reading/article-view';
 import { DailyCard } from '@/components/reading/daily-card';
 import { ExternalLinks } from '@/components/reading/external-links';
@@ -33,15 +33,35 @@ export default function ReadingScreen() {
   const { open: openParam } = useLocalSearchParams<{ open?: string }>();
   const dailyRequest = openParam === 'daily' && daily ? daily.article : null;
   const [article, setArticle] = useState<ReadingArticle | null>(dailyRequest);
+  // 難度和頁數放在這裡，讀完文章回到列表時還在原來的地方
+  const [filter, setFilter] = useState<DifficultyFilter>('all');
+  const [page, setPage] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
+  const listY = useRef(0);
+  const listOffset = useRef(0);
+  const restoreList = useRef(false);
 
   const levelData = useLevelData(level);
   const articles = levelData?.reading ?? NO_ARTICLES;
   const readCount = articles.filter((a) => read.has(a.id)).length;
 
+  // 換等級、換難度時從第一頁開始
+  if (useDepsChanged([level, filter])) setPage(0);
+
   const open = (next: ReadingArticle | null) => {
+    restoreList.current = next === null;
     setArticle(next);
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    if (next) scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+  // 回到列表：等列表畫好再捲回原來的位置
+  const handleContentSize = () => {
+    if (!restoreList.current) return;
+    restoreList.current = false;
+    scrollRef.current?.scrollTo({ y: listOffset.current, animated: false });
+  };
+  const changePage = (next: number) => {
+    setPage(next);
+    scrollRef.current?.scrollTo({ y: listY.current, animated: false });
   };
 
   if (useDepsChanged([dailyRequest]) && dailyRequest) setArticle(dailyRequest);
@@ -94,6 +114,12 @@ export default function ReadingScreen() {
 
         <ScrollView
           ref={scrollRef}
+          onContentSizeChange={handleContentSize}
+          onScroll={(e) => {
+            if (!article && !restoreList.current)
+              listOffset.current = e.nativeEvent.contentOffset.y;
+          }}
+          scrollEventThrottle={100}
           contentContainerStyle={[
             styles.content,
             {
@@ -111,7 +137,21 @@ export default function ReadingScreen() {
                 <ThemedText type="small" themeColor="textSecondary">
                   原創的分級文章，依等級的單字和文法撰寫。讀完做閱讀理解題就會打勾。
                 </ThemedText>
-                {levelData ? <ArticleList articles={articles} onOpen={open} /> : <LoadingNote />}
+                <View onLayout={(e) => (listY.current = e.nativeEvent.layout.y)}>
+                  {levelData ? (
+                    <ArticleBrowser
+                      articles={articles}
+                      read={read}
+                      filter={filter}
+                      onFilterChange={setFilter}
+                      page={page}
+                      onPageChange={changePage}
+                      onOpen={open}
+                    />
+                  ) : (
+                    <LoadingNote />
+                  )}
+                </View>
                 <ThemedText type="smallBold" style={[styles.section, { color: theme.accent }]}>
                   更多線上閱讀
                 </ThemedText>

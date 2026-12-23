@@ -77,6 +77,14 @@ export function ArticleQuestions({ questions, onFinish }: ArticleQuestionsProps)
               />
             ))}
           </View>
+          {picked[index] !== null && question.note && (
+            <View
+              accessibilityLiveRegion="polite"
+              style={[styles.note, { backgroundColor: theme.backgroundSelected }]}>
+              <ThemedText type="smallBold">解說</ThemedText>
+              <ThemedText type="small">{question.note}</ThemedText>
+            </View>
+          )}
         </View>
       ))}
       {answered === questions.length && (
@@ -104,6 +112,11 @@ const styles = StyleSheet.create({
   options: {
     gap: Spacing.two,
     marginTop: Spacing.one,
+  },
+  note: {
+    borderRadius: Spacing.three,
+    padding: Spacing.three,
+    gap: Spacing.one,
   },
   result: {
     fontSize: 18,

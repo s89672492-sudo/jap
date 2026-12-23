@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ArticleCover } from './article-cover';
+import { DifficultyTag } from './difficulty-tag';
 
 import { ThemedText } from '@/components/themed-text';
 import { Icon } from '@/components/ui/icon';
@@ -48,6 +49,9 @@ export function DailyCard({ daily, onOpen }: DailyCardProps) {
       <View style={styles.body}>
         <ArticleCover id={article.id} topic={article.topic} size="thumb" />
         <View style={styles.text}>
+          <View style={styles.tag}>
+            <DifficultyTag difficulty={article.difficulty} />
+          </View>
           <ThemedText style={styles.title}>{article.title}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
             {article.titleZh}
@@ -68,6 +72,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.card,
     padding: Spacing.three,
     gap: Spacing.two,
+  },
+  tag: {
+    flexDirection: 'row',
   },
   headerItem: {
     flexDirection: 'row',
