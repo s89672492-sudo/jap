@@ -12,7 +12,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '感動させずにはおかない',
     },
     tip: '主語多為事物，表「必然引起某種情感或結果」。常與「ずにはすまない」（義務、不得不）比較。',
-    quiz: { blank: 'ずにはおかない', distractors: ['ずにはすまない', 'ずじまいだ', 'ずともよい'] },
+    quiz: { blank: 'ずにはおかない', distractors: ['ずにすむ', 'ずじまいだ', 'ずともよい'] },
   },
   {
     id: 'n1-g02',
@@ -90,7 +90,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '名探偵ならでは',
     },
     tip: '只用於正面評價「唯有～才有」。常見「ならではの＋名詞」。不可用於負面事物。',
-    quiz: { blank: 'ならでは', distractors: ['ごとき', 'ずくめ', 'まみれ'] },
+    quiz: { blank: 'ならでは', distractors: ['がてら', 'ずくめ', 'まみれ'] },
   },
   {
     id: 'n1-g08',
@@ -274,7 +274,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '書面語「視～而定，有可能～」。與「いかんにかかわらず／によらず」（不論～）意思相反。',
     quiz: {
       blank: 'いかんでは',
-      distractors: ['いかんによらず', 'いかんにかかわらず', 'ならでは'],
+      distractors: ['ならでは', 'ずくめで', 'きわまりなく'],
     },
   },
   {
@@ -771,7 +771,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '謝罪せずにはすまない',
     },
     tip: '從社會常理看不做就說不過去，表義務。與「ずにはおかない」（必然、一定讓～）常混考。',
-    quiz: { blank: 'ずにはすまない', distractors: ['ずじまいだ', 'ずともよい', 'ずにはおかない'] },
+    quiz: { blank: 'ずにはすまない', distractors: ['ずじまいだ', 'ずともよい', 'ずじまいになる'] },
   },
   {
     id: 'n1-g59',
@@ -825,7 +825,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: 'た形＋までだ／までのことだ：只不過做了～而已，用於辯解。與辭書形用法（只好～）常混考。',
     quiz: {
       blank: 'までのことです',
-      distractors: ['までもないことです', 'ばかりです', 'きらいがあります'],
+      distractors: ['までもないことです', 'あまりです', 'きらいがあります'],
     },
   },
   {
@@ -868,7 +868,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '弟に至っては',
     },
     tip: '在列舉之後舉出最極端的例子，多為負面。常與「すら／さえ」呼應。勿與「に至って」（直到）混淆。',
-    quiz: { blank: 'に至っては', distractors: ['にあっては', 'にひきかえ', 'をよそに'] },
+    quiz: { blank: 'に至っては', distractors: ['にかまけて', 'にひきかえ', 'をよそに'] },
   },
   {
     id: 'n1-g66',
@@ -1199,7 +1199,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '周辺は言うに及ばず',
     },
     tip: '「A是當然的，連B也」，後句常搭「も・まで」；同類「はもちろん」「は言わずもがな」。',
-    quiz: { blank: 'は言うに及ばず', distractors: ['はさておき', 'にひきかえ', 'をものともせず'] },
+    quiz: { blank: 'は言うに及ばず', distractors: ['といえども', 'にひきかえ', 'をものともせず'] },
   },
   {
     id: 'n1-g91',
@@ -1212,7 +1212,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '専門家は言わずもがな',
     },
     tip: '古語殘留的硬い表現，＝「は言うまでもなく」；後句常用「も・でさえ」。',
-    quiz: { blank: 'は言わずもがな', distractors: ['はさておき', 'にひきかえ', 'と相まって'] },
+    quiz: { blank: 'は言わずもがな', distractors: ['とあって', 'にひきかえ', 'と相まって'] },
   },
   {
     id: 'n1-g92',
@@ -1264,7 +1264,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '理由のいかんによらず',
     },
     tip: '＝「いかんにかかわらず／を問わず」；勿與「いかんによっては（視情況可能）」混淆。',
-    quiz: { blank: 'いかんによらず', distractors: ['いかんでは', 'いかんによっては', 'ゆえに'] },
+    quiz: { blank: 'いかんによらず', distractors: ['あまりに', 'いたりで', 'きわみに'] },
   },
   {
     id: 'n1-g96',
@@ -1279,7 +1279,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '「不論〜如何都」，後接不受影響的決定；「いかんで／いかんによっては」則表示會受影響。',
     quiz: {
       blank: 'いかんにかかわらず',
-      distractors: ['いかんによっては', 'いかんでは', 'いかんで'],
+      distractors: ['あまりに', 'いたりに', 'きわみに'],
     },
   },
   {
@@ -1490,7 +1490,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '名探偵とて',
     },
     tip: '「即使是〜也」＝「でも／だって」的硬い表現；另有「〜たとて（即使〜也）」用法。',
-    quiz: { blank: 'とて', distractors: ['ならでは', 'こそ', 'たる'] },
+    quiz: { blank: 'とて', distractors: ['ならでは', 'がてら', 'だに'] },
   },
   {
     id: 'n1-g112',
@@ -1570,7 +1570,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '＝「てもかまわない」的禮貌、正式說法；常見於公文與商務場合。',
     quiz: {
       blank: 'ても差し支えない',
-      distractors: ['てはかなわない', 'てやまない', 'てしかるべきだ'],
+      distractors: ['てはかなわない', 'てやまない', 'てもともとだ'],
     },
   },
   {
@@ -1679,7 +1679,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '消極肯定，多接「わかる・気がする・考える」；同義「なくもない」，雙重否定勿誤解成否定。',
     quiz: {
       blank: 'ないでもない',
-      distractors: ['ないではおかない', 'ないではすまない', 'ずにはいられない'],
+      distractors: ['ないではおかない', 'ないではすまない', 'ないまでもない'],
     },
   },
   {
@@ -1858,7 +1858,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '指紋はおろか',
     },
     tip: '「別說〜，連〜也」，後句常與「も・さえ・すら」及否定呼應；不可用於命令、意志句。',
-    quiz: { blank: 'はおろか', distractors: ['はさておき', 'にひきかえ', 'と相まって'] },
+    quiz: { blank: 'はおろか', distractors: ['ならでは', 'にひきかえ', 'と相まって'] },
   },
   {
     id: 'n1-g138',
@@ -2416,7 +2416,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '強力斷言「說是〜也不為過」，常用於評論文。與と言えなくもない（勉強可以說）語氣強弱相反。',
     quiz: {
       blank: 'といっても過言ではない',
-      distractors: ['といったらない', 'というものではない', 'とは限らない'],
+      distractors: ['といったらない', 'にたえない', 'にしのびない'],
     },
   },
   {
@@ -2581,7 +2581,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '表「不只〜，其他也一樣」，常帶負面評價。與に限る（最好是〜）意思完全不同。',
     quiz: {
       blank: 'に限ったことではない',
-      distractors: ['に越したことはない', 'にほかならない', 'に限る'],
+      distractors: ['に越したことはない', 'にかたくない', 'にたえない'],
     },
   },
   {
@@ -2608,7 +2608,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: 'ひとり警察だけでなく',
     },
     tip: '「ひとり〜だけでなく／のみならず」＝ただ〜だけでなく的書面語，後接更大範圍。',
-    quiz: { blank: 'ひとり', distractors: ['もはや', 'いかに', 'かりに'] },
+    quiz: { blank: 'ひとり', distractors: ['いかんせん', 'いかに', 'かりに'] },
   },
   {
     id: 'n1-g194',
@@ -2938,7 +2938,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '遅刻はまだしも',
     },
     tip: '「A還說得過去，但B不行」，後接否定評價。與ならまだしも幾乎同義。',
-    quiz: { blank: 'はまだしも', distractors: ['はおろか', 'にひきかえ', 'もさることながら'] },
+    quiz: { blank: 'はまだしも', distractors: ['とあって', 'にひきかえ', 'もさることながら'] },
   },
   {
     id: 'n1-g218',
@@ -3063,7 +3063,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
     tip: '強烈否定「根本不是〜」。易混：も何もない（談不上〜）、でなくてなんだろう（正是〜）。',
     quiz: {
       blank: 'でも何でもない',
-      distractors: ['でなくてなんだろう', 'にほかならない', 'に限ったことではない'],
+      distractors: ['といったらない', 'のかぎりだ', 'にたえない'],
     },
   },
   {
@@ -3103,7 +3103,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '用心するに如くはない',
     },
     tip: '＝に越したことはない的文言說法「最好是〜」。常見「用心するに如くはない」。',
-    quiz: { blank: 'に如くはない', distractors: ['に足りない', 'には及ばない', 'に堪えない'] },
+    quiz: { blank: 'に如くはない', distractors: ['にもとる', 'にかたくない', 'に堪えない'] },
   },
   {
     id: 'n1-g230',
@@ -3142,7 +3142,7 @@ export const N1_GRAMMAR: GrammarPoint[] = [
       highlight: '人の道にもとる',
     },
     tip: '「違背〜」，接道德規範類名詞：人の道、信義、武士道。硬い表現。',
-    quiz: { blank: 'にもとる', distractors: ['に足る', 'にかなう', 'にあずかる'] },
+    quiz: { blank: 'にもとる', distractors: ['に足る', 'にかまける', 'にあずかる'] },
   },
   {
     id: 'n1-g233',

@@ -748,7 +748,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '人間に相違ない',
     },
     tip: '書面語，與「に違いない」同義，表強烈確信；名詞、な形直接接續。',
-    quiz: { blank: 'に相違ない', distractors: ['にすぎない', 'にもほどがある', 'に値する'] },
+    quiz: { blank: 'に相違ない', distractors: ['にもほどがある', 'に値する', 'にかかっている'] },
   },
   {
     id: 'n2-g58',
@@ -944,7 +944,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
     tip: '責備對方太過分，口語、帶強烈不滿；慣用「冗談にもほどがある」。',
     quiz: {
       blank: 'にもほどがある',
-      distractors: ['にすぎない', 'に越したことはない', 'に値する'],
+      distractors: ['に越したことはない', 'に値する', 'にかかっている'],
     },
   },
   {
@@ -1114,7 +1114,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '下見を兼ねて',
     },
     tip: '一個行動同時兼具兩個目的；也作「〜と〜を兼ねて」。',
-    quiz: { blank: 'を兼ねて', distractors: ['を控えて', 'を前提に', 'を頼りに'] },
+    quiz: { blank: 'を兼ねて', distractors: ['を境に', 'をめぐって', 'を問わず'] },
   },
   {
     id: 'n2-g86',
@@ -1179,7 +1179,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '聞くものだ',
     },
     tip: '表社會常理「本來就應該〜」；與「ことだ（給個人的忠告）」常被混考。',
-    quiz: { blank: 'ものだ', distractors: ['はずか', 'ことか', '一方だ'] },
+    quiz: { blank: 'ものだ', distractors: ['はずか', 'ことか', 'ばかりか'] },
   },
   {
     id: 'n2-g91',
@@ -1205,7 +1205,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '会いたいものだ',
     },
     tip: '「たいものだ」強調強烈願望；否定願望為「〜ないものか」。',
-    quiz: { blank: 'ものだ', distractors: ['ことだ', 'ものか', 'はずだ'] },
+    quiz: { blank: 'ものだ', distractors: ['ことだ', 'ものか', 'べきだ'] },
   },
   {
     id: 'n2-g93',
@@ -1395,7 +1395,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
     tip: '部分否定「也並非〜」，比「わけではない」多了「也」的語感。',
     quiz: {
       blank: 'わけでもない',
-      distractors: ['わけがない', 'わけにはいかない', 'どころではない'],
+      distractors: ['に違いない', 'わけにはいかない', 'どころではない'],
     },
   },
   {
@@ -1411,7 +1411,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
     tip: '基於義務、人情而「不能不做」；與「ざるを得ない」相近，但更偏道理或社會壓力。',
     quiz: {
       blank: 'ないわけにはいかない',
-      distractors: ['ないことはない', 'ないわけではない', 'ずにすむ'],
+      distractors: ['ないどころではない', 'ないばかりだ', 'ずにすむ'],
     },
   },
   {
@@ -1993,7 +1993,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '話そうか話すまいか',
     },
     tip: '前後同一動詞，表示猶豫要不要做，後面常接「迷う」「悩む」。',
-    quiz: { blank: 'まいか', distractors: ['ものか', 'べきか', 'ことか'] },
+    quiz: { blank: 'まいか', distractors: ['ものか', 'わけか', 'ことか'] },
   },
   {
     id: 'n2-g153',
@@ -2076,7 +2076,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
     tip: '表示無法克制自然湧現的情緒或行為。「〜ないではいられない」同義；「する」變「せずには」。',
     quiz: {
       blank: 'ずにはいられなかった',
-      distractors: ['ずにすんだ', 'ずじまいだった', 'かねなかった'],
+      distractors: ['ずじまいがなかった', 'ずばかりだった', 'かねなかった'],
     },
   },
   {
@@ -2132,7 +2132,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: 'うそをついてまで',
     },
     tip: '表示不惜採取極端手段，後項多帶批判或疑問。「〜てでも」則強調說話者決心。',
-    quiz: { blank: 'てまで', distractors: ['ても', 'てこそ', 'てばかり'] },
+    quiz: { blank: 'てまで', distractors: ['てなり', 'てこそ', 'てばかり'] },
   },
   {
     id: 'n2-g163',
@@ -2239,7 +2239,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: 'ついたばかりに',
     },
     tip: '表示只因某原因導致不好的結果，帶後悔語氣。「〜たいばかりに」則表示為了〜不惜。',
-    quiz: { blank: 'ばかりに', distractors: ['ばかりか', 'とたん', 'くせに'] },
+    quiz: { blank: 'ばかりに', distractors: ['どころか', 'うえは', 'きり'] },
   },
   {
     id: 'n2-g171',
@@ -2438,7 +2438,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '放火とみられる',
     },
     tip: '新聞報導常用的客觀推測表現。「とみられている」表示一般看法，與「とされる」相近。',
-    quiz: { blank: 'とみられる', distractors: ['どころではない', 'ほかない', 'ばかりだ'] },
+    quiz: { blank: 'とみられる', distractors: ['どころではない', 'ほかない', 'までもない'] },
   },
   {
     id: 'n2-g186',
@@ -2451,7 +2451,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '本物とされている',
     },
     tip: '表示一般被認定、公認的說法，屬書面語，常見於報導或論文。',
-    quiz: { blank: 'とされている', distractors: ['どころではない', 'ほかない', 'としている'] },
+    quiz: { blank: 'とされている', distractors: ['どころではない', 'ほかない', 'ものがある'] },
   },
   {
     id: 'n2-g187',
@@ -2492,7 +2492,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
     tip: '表示原本可能要做的事不必做了，帶慶幸語氣。「する」變「せずにすむ」。',
     quiz: {
       blank: 'ずにすんだ',
-      distractors: ['ずにはいられなかった', 'ずじまいだった', 'ざるを得なかった'],
+      distractors: ['ずにはいられなかった', 'ずにはおかなかった', 'ざるを得なかった'],
     },
   },
   {
@@ -2545,7 +2545,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '現れないとも限らない',
     },
     tip: '表示雖可能性低但不能排除，後項常有「〜から、〜ておこう」等防範。',
-    quiz: { blank: 'とも限らない', distractors: ['わけがない', 'までもない', 'ほかない'] },
+    quiz: { blank: 'とも限らない', distractors: ['一方だ', 'までもない', 'ほかない'] },
   },
   {
     id: 'n2-g194',
@@ -2706,7 +2706,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
       highlight: '後悔しても始まらない',
     },
     tip: '表示做了也沒用、無濟於事，口語。與「〜てもしかたがない」同義。',
-    quiz: { blank: 'ても始まらない', distractors: ['てならない', 'てこそだ', 'てもかまわない'] },
+    quiz: { blank: 'ても始まらない', distractors: ['てはおかない', 'てこそだ', 'てもきりだ'] },
   },
   {
     id: 'n2-g206',
@@ -2734,7 +2734,7 @@ export const N2_GRAMMAR: GrammarPoint[] = [
     tip: '表示只不過是〜，帶輕視語氣。與「〜にすぎない」同義。',
     quiz: {
       blank: 'でしかない',
-      distractors: ['どころではない', 'とは限らない', 'ではいられない'],
+      distractors: ['どころではない', 'にほかない', 'ではいられない'],
     },
   },
   {

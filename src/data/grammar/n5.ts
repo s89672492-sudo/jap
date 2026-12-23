@@ -141,7 +141,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
       highlight: '読んだり',
     },
     tip: '通常成對使用並以「する」結尾，表示舉例部分動作；「〜ながら」才是同時進行。',
-    quiz: { blank: 'たりします', distractors: ['ています', 'ましょう', 'てください'] },
+    quiz: { blank: 'たりします', distractors: ['たりあります', 'たします', 'てします'] },
   },
   {
     id: 'n5-g13',
@@ -326,7 +326,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
       highlight: '午後はどうですか',
     },
     tip: '用於詢問意見或提議；更客氣的說法是「〜はいかがですか」。',
-    quiz: { blank: 'どうですか', distractors: ['どこですか', 'だれですか', 'いくらですか'] },
+    quiz: { blank: 'どうですか', distractors: ['どうしましたか', 'どうでしたか', 'どれですか'] },
   },
   {
     id: 'n5-g27',
@@ -361,7 +361,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
       highlight: '百円しかありません',
     },
     tip: '「しか」後面一定要接否定形，帶有「太少」的語感，是N5常考的搭配。',
-    quiz: { blank: 'しか', distractors: ['だけ', 'も', 'ごろ'] },
+    quiz: { blank: 'しか', distractors: ['だけ', 'で', 'ごろ'] },
   },
   {
     id: 'n5-g30',
@@ -1166,7 +1166,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
     meaning: '〜是什麼？',
     example: { ja: 'この白い粉は何ですか。', zh: '這個白色粉末是什麼？', highlight: '何ですか' },
     tip: '「何」後接です、の、時等讀「なん」，接を、が時讀「なに」。',
-    quiz: { blank: '何', distractors: ['どこ', 'だれ', 'いつ'] },
+    quiz: { blank: '何', distractors: ['だれ', 'いつ', 'いくら'] },
   },
   {
     id: 'n5-g100',
@@ -1197,7 +1197,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
     meaning: '〜是誰？',
     example: { ja: 'この写真の人は誰ですか。', zh: '這張照片裡的人是誰？', highlight: '誰ですか' },
     tip: '「誰」的禮貌說法是「どなた」；問所有者用「誰の」。',
-    quiz: { blank: '誰', distractors: ['何', 'どこ', 'いつ'] },
+    quiz: { blank: '誰', distractors: ['いつ', 'いくら', 'どうして'] },
   },
   {
     id: 'n5-g103',
@@ -1232,7 +1232,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
       highlight: 'いくらですか',
     },
     tip: '問價格；問數量或年齡用「いくつ」，兩者常互為干擾選項。',
-    quiz: { blank: 'いくら', distractors: ['どの', 'どれ', 'いつ'] },
+    quiz: { blank: 'いくら', distractors: ['どの', 'だれ', 'いつ'] },
   },
   {
     id: 'n5-g106',
@@ -1254,7 +1254,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
     meaning: '哪一個；哪個〜',
     example: { ja: 'あなたの傘はどれですか。', zh: '你的傘是哪一把？', highlight: 'どれですか' },
     tip: '「どれ」單獨使用，三者以上選一；後面接名詞時要用「どの」。',
-    quiz: { blank: 'どれ', distractors: ['どの', 'どんな', 'どちらの'] },
+    quiz: { blank: 'どれ', distractors: ['どの', 'いつ', 'だれ'] },
   },
   {
     id: 'n5-g108',
@@ -1267,7 +1267,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
       highlight: 'どうやって',
     },
     tip: '問方法、手段；問原因要用「どうして」，兩者常被混淆。',
-    quiz: { blank: 'どうやって', distractors: ['どんな', 'どれ', 'どの'] },
+    quiz: { blank: 'どうやって', distractors: ['どれ', 'だれ', 'いくら'] },
   },
   {
     id: 'n5-g109',
@@ -1307,7 +1307,7 @@ export const N5_GRAMMAR: GrammarPoint[] = [
     meaning: '〜如何？（客氣地推薦）',
     example: { ja: 'コーヒーはいかがですか。', zh: '要不要來杯咖啡？', highlight: 'いかがですか' },
     tip: '「どう」的禮貌說法，常用於推薦或詢問對方意願（お茶はいかがですか）。',
-    quiz: { blank: 'いかが', distractors: ['どんな', 'どの', 'どうして'] },
+    quiz: { blank: 'いかが', distractors: ['だれ', 'どの', 'どうして'] },
   },
   {
     id: 'n5-g113',

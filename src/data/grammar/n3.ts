@@ -147,7 +147,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: 'せいで',
     },
     tip: '用於壞結果、帶歸咎語氣；好結果用「おかげで」。',
-    quiz: { blank: 'せいで', distractors: ['おかげで', 'くせに', 'たびに'] },
+    quiz: { blank: 'せいで', distractors: ['おかげで', 'くせに', 'とおりに'] },
   },
   {
     id: 'n3-g13',
@@ -189,7 +189,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '行くついでに',
     },
     tip: '藉做A的機會順便做B，A是主要目的；前接名詞須加「の」。',
-    quiz: { blank: 'ついでに', distractors: ['たびに', 'うちに', 'とおりに'] },
+    quiz: { blank: 'ついでに', distractors: ['とたんに', 'うちに', 'とおりに'] },
   },
   {
     id: 'n3-g16',
@@ -280,7 +280,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '嫌いなわけではない',
     },
     tip: '部分否定「並非全然〜」；與全面否定的「わけがない」（不可能）要區分。',
-    quiz: { blank: 'わけではない', distractors: ['わけがない', 'わけだ', 'はずがない'] },
+    quiz: { blank: 'わけではない', distractors: ['わけだ', 'わけにはいかない', 'ことにした'] },
   },
   {
     id: 'n3-g23',
@@ -293,7 +293,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '嘘をつくわけがない',
     },
     tip: '說話者強烈主觀否定「絕不可能」；近義「はずがない」，但「わけではない」是部分否定。',
-    quiz: { blank: 'わけがない', distractors: ['わけではない', 'わけだ', 'ところだ'] },
+    quiz: { blank: 'わけがない', distractors: ['わけだ', 'ことだ', 'ところだ'] },
   },
   {
     id: 'n3-g24',
@@ -502,7 +502,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     tip: '表示外部規定或約定；自己定的習慣用「ことにしている」，常考對比。',
     quiz: {
       blank: 'ことになっている',
-      distractors: ['ことにしている', 'ことがある', 'ことはない'],
+      distractors: ['ことにある', 'ものにする', 'ようにある'],
     },
   },
   {
@@ -659,7 +659,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '来るはずだった',
     },
     tip: '「原本應該〜」但結果不符；與後悔的「べきだった」不同，不表責備。',
-    quiz: { blank: 'はずだった', distractors: ['はずがなかった', 'ところだった', 'ことだった'] },
+    quiz: { blank: 'はずだった', distractors: ['はずがなかった', 'ほどだった', 'ことだった'] },
   },
   {
     id: 'n3-g52',
@@ -672,7 +672,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '疑うべきではない',
     },
     tip: '表示道理上的義務；「する」可作「すべき」，否定為「べきではない」。',
-    quiz: { blank: 'べきではない', distractors: ['はずがない', 'べからない', 'ようではない'] },
+    quiz: { blank: 'べきではない', distractors: ['べきがない', 'べからない', 'ようではない'] },
   },
   {
     id: 'n3-g53',
@@ -711,7 +711,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '隠すおそれがある',
     },
     tip: '表示有發生壞事的可能，多用於新聞、報告；只用於負面事態。',
-    quiz: { blank: 'おそれがある', distractors: ['おそれをする', 'わけがある', 'ところがある'] },
+    quiz: { blank: 'おそれがある', distractors: ['おそれをする', 'わけがある', 'ことにある'] },
   },
   {
     id: 'n3-g56',
@@ -789,7 +789,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '便利な反面',
     },
     tip: '同一事物具有相反的兩面，前後多為正負對比；な形容詞要加「な」。',
-    quiz: { blank: '反面', distractors: ['ついでに', 'ために', 'とおりに'] },
+    quiz: { blank: '反面', distractors: ['ついでに', 'うちに', 'とおりに'] },
   },
   {
     id: 'n3-g62',
@@ -899,7 +899,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '早く寝ることだ',
     },
     tip: '給予忠告「最好〜」，多為上對下；「ものだ」則表一般常理或應有態度。',
-    quiz: { blank: 'ことだ', distractors: ['わけだ', 'はずだ', 'ところだ'] },
+    quiz: { blank: 'ことだ', distractors: ['ほどだ', 'ものか', 'ところか'] },
   },
   {
     id: 'n3-g70',
@@ -925,7 +925,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '見かけによらないものだ',
     },
     tip: '表示一般常理或本性；た形＋ものだ則是懷念過去，常考兩者區別。',
-    quiz: { blank: 'ものだ', distractors: ['ことだ', 'ところだ', 'はずだ'] },
+    quiz: { blank: 'ものだ', distractors: ['ことだ', 'ところだ', 'せいだ'] },
   },
   {
     id: 'n3-g72',
@@ -1081,7 +1081,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '二人きり',
     },
     tip: '「只有〜」限定數量；口語可說「っきり」，如「二人っきり」。',
-    quiz: { blank: 'きり', distractors: ['まで', 'ほど', 'ごと'] },
+    quiz: { blank: 'きり', distractors: ['まで', 'ごろ', 'ごと'] },
   },
   {
     id: 'n3-g84',
@@ -1419,7 +1419,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '時間さえ',
     },
     tip: '舉極端例子表示「連〜都」，多接否定；「まで」較常用於肯定句。',
-    quiz: { blank: 'さえ', distractors: ['しか', 'だけ', 'ばかり'] },
+    quiz: { blank: 'さえ', distractors: ['ほど', 'ばかり', 'ずつ'] },
   },
   {
     id: 'n3-g110',
@@ -1506,7 +1506,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '歩けないくらいだ',
     },
     tip: '以具體例子說明程度之高；可換成「ほどだ」，但「〜ほどだ」語氣較書面。',
-    quiz: { blank: 'くらいだ', distractors: ['ばかりだ', 'ところだ', 'はずだ'] },
+    quiz: { blank: 'くらいだ', distractors: ['ばかりだ', 'ところだ', 'べきだ'] },
   },
   {
     id: 'n3-g117',
@@ -1545,7 +1545,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '一週間ばかり',
     },
     tip: '數量詞＋ばかり＝大約，與「動詞た形＋ばかり（剛〜）」「〜てばかりいる（老是）」區分。',
-    quiz: { blank: 'ばかり', distractors: ['ごろ', 'おきに', 'ずつ'] },
+    quiz: { blank: 'ばかり', distractors: ['ごろ', 'おきに', 'ぶり'] },
   },
   {
     id: 'n3-g120',
@@ -1814,7 +1814,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '每〜',
     example: { ja: '一人あたり三千円かかる。', zh: '每人要花三千日圓。', highlight: '一人あたり' },
     tip: '「〜あたり」表每單位的比率，書面可說「〜につき」；「〜ずつ」表平均分配的數量。',
-    quiz: { blank: 'あたり', distractors: ['ぶり', 'おきに', 'ずつ'] },
+    quiz: { blank: 'あたり', distractors: ['ぶり', 'おきに', 'ごろ'] },
   },
   {
     id: 'n3-g141',
@@ -1931,7 +1931,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '忘れ物なんじゃない',
     },
     tip: '語尾上揚的「〜んじゃない？」表推測；名詞、な形容詞要加「な」（〜なんじゃない）。',
-    quiz: { blank: 'んじゃない', distractors: ['のに', 'ので', 'わけがない'] },
+    quiz: { blank: 'んじゃない', distractors: ['っけ', 'らしい', 'だろう'] },
   },
   {
     id: 'n3-g150',
@@ -1940,7 +1940,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '〜呢；〜啊（女性語氣、感嘆）',
     example: { ja: 'まあ、きれいな花だわ。', zh: '哇，好漂亮的花啊。', highlight: '花だわ' },
     tip: '句尾「わ」表女性柔和感嘆，關西方言男女皆用；「ぞ」「ぜ」則是男性語氣。',
-    quiz: { blank: 'わ', distractors: ['っけ', 'か', 'ろう'] },
+    quiz: { blank: 'わ', distractors: ['か', 'の', 'かな'] },
   },
   {
     id: 'n3-g151',
@@ -1975,7 +1975,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '聞いてみたら',
     },
     tip: '句尾的「〜たら？」是「〜たらどう？」的省略，表輕鬆的建議。',
-    quiz: { blank: 'たら', distractors: ['ので', 'ながら', 'たり'] },
+    quiz: { blank: 'たら', distractors: ['ので', 'ながら', 'ろう'] },
   },
   {
     id: 'n3-g154',
@@ -2012,7 +2012,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     tip: '「お〜です」是尊敬語，主語為對方或上位者；「お〜する／いたす」則是謙讓語。',
     quiz: {
       blank: 'お待ちです',
-      distractors: ['お待ちします', 'お待ちしています', 'お待ちいたします'],
+      distractors: ['お待ちます', 'お待ちになりです', 'お待ちくださいです'],
     },
   },
   {
@@ -2070,7 +2070,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '讓〜（允許、放任）',
     example: { ja: '子どもに好きなだけ遊ばせた。', zh: '讓孩子盡情地玩。', highlight: '遊ばせた' },
     tip: '使役除「強迫」外還有「允許、放任」的意思；請求許可時說「〜させてください」。',
-    quiz: { blank: 'せた', distractors: ['れた', 'なかった', 'う'] },
+    quiz: { blank: 'せた', distractors: ['さられた', 'なかった', 'う'] },
   },
   {
     id: 'n3-g162',
@@ -2096,7 +2096,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: 'かけたつもり',
     },
     tip: '「た形＋つもり」表自以為已經做了，實際上可能不是；與「辭書形＋つもり（打算）」區分。',
-    quiz: { blank: 'つもり', distractors: ['ふり', 'ため', 'ほど'] },
+    quiz: { blank: 'つもり', distractors: ['うち', 'ため', 'ほど'] },
   },
   {
     id: 'n3-g164',
@@ -2157,7 +2157,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '食べきれない',
     },
     tip: '「〜きれない」表數量太多做不完，常說「数えきれない」「食べきれない」。',
-    quiz: { blank: 'きれない', distractors: ['たくない', 'すぎない', 'かけない'] },
+    quiz: { blank: 'きれない', distractors: ['合わない', 'すぎない', 'かけない'] },
   },
   {
     id: 'n3-g169',
@@ -2183,7 +2183,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '飲みかけの',
     },
     tip: '「〜かけの＋名詞」＝做到一半的；「〜たての」＝剛做好的，兩者常對比。',
-    quiz: { blank: 'かけの', distractors: ['たての', 'きれない', '慣れた'] },
+    quiz: { blank: 'かけの', distractors: ['たての', 'ながらの', 'がちの'] },
   },
   {
     id: 'n3-g171',
@@ -2196,7 +2196,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '助け合い',
     },
     tip: '「〜合う」表雙方互相做某事，主語為複數；如「話し合う」「助け合う」。',
-    quiz: { blank: '合い', distractors: ['出し', 'かけ', '込み'] },
+    quiz: { blank: '合い', distractors: ['切り', 'かけ', '込み'] },
   },
   {
     id: 'n3-g172',
@@ -2214,7 +2214,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '忘了〜',
     example: { ja: '手紙に名前を書き忘れた。', zh: '信上忘了寫名字。', highlight: '書き忘れた' },
     tip: '「〜忘れる」表忘了做某事；與單獨的「忘れる（忘記某物）」用法不同。',
-    quiz: { blank: '忘れた', distractors: ['慣れた', '切った', '込んだ'] },
+    quiz: { blank: '忘れた', distractors: ['慣れた', '当たった', '直った'] },
   },
   {
     id: 'n3-g174',
@@ -2240,7 +2240,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '焼きたて',
     },
     tip: '「〜たて」表剛完成、新鮮，限接部分動詞（焼きたて、できたて、塗りたて）。',
-    quiz: { blank: 'たて', distractors: ['かけ', 'すぎ', 'ながら'] },
+    quiz: { blank: 'たて', distractors: ['きり', 'つつ', 'ながら'] },
   },
   {
     id: 'n3-g176',
@@ -2262,7 +2262,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '相隔〜（時間）之久',
     example: { ja: '五年ぶりに故郷に帰った。', zh: '相隔五年回到了故鄉。', highlight: '五年ぶり' },
     tip: '「時間＋ぶり」表隔了多久再次發生；「〜ごとに」表每隔多久，意思不同。',
-    quiz: { blank: 'ぶり', distractors: ['ごと', 'だらけ', 'まで'] },
+    quiz: { blank: 'ぶり', distractors: ['ほど', 'だらけ', 'まで'] },
   },
   {
     id: 'n3-g178',
@@ -2346,7 +2346,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
     meaning: '第〜',
     example: { ja: 'これで三件目の事件だ。', zh: '這已經是第三起案件了。', highlight: '三件目' },
     tip: '數量詞＋目表順序（三件目、二回目），讀「め」；數量詞本身只表數量。',
-    quiz: { blank: '目', distractors: ['ずつ', 'ごと', 'ほど'] },
+    quiz: { blank: '目', distractors: ['ずつ', 'ごと', '回'] },
   },
   {
     id: 'n3-g186',
@@ -2385,7 +2385,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '向くままに',
     },
     tip: '「〜ままに」表任憑、順隨（言われるままに、気の向くままに），與表維持狀態的「〜まま」不同。',
-    quiz: { blank: 'ままに', distractors: ['うちに', 'たびに', 'ために'] },
+    quiz: { blank: 'ままに', distractors: ['うちに', 'おかげで', 'ために'] },
   },
   {
     id: 'n3-g189',
@@ -2411,7 +2411,7 @@ export const N3_GRAMMAR: GrammarPoint[] = [
       highlight: '解けないとは',
     },
     tip: '句尾「〜とは」表驚訝、感嘆，與「〜なんて」相近但較書面。',
-    quiz: { blank: 'とは', distractors: ['こそ', 'さえ', 'のに'] },
+    quiz: { blank: 'とは', distractors: ['こそ', 'さえ', 'まで'] },
   },
   {
     id: 'n3-g191',
